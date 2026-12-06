@@ -129,18 +129,20 @@
     </text>
 
     <!-- Stack Pills -->
-    <g transform="translate(46, 192)" class="float">
-      <rect x="0" y="0" width="112" height="30" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.7"/>
-      <text x="56" y="19" fill="#38bdf8" font-size="11.5" font-weight="600" text-anchor="middle" class="mono">TypeScript</text>
+    <g transform="translate(46, 192)">
+      <g class="float">
+        <rect x="0" y="0" width="112" height="30" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.7"/>
+        <text x="56" y="19" fill="#38bdf8" font-size="11.5" font-weight="600" text-anchor="middle" class="mono">TypeScript</text>
 
-      <rect x="124" y="0" width="96" height="30" rx="8" fill="#0f172a" stroke="#00f5d4" stroke-width="1" stroke-opacity="0.7"/>
-      <text x="172" y="19" fill="#00f5d4" font-size="11.5" font-weight="600" text-anchor="middle" class="mono">Next.js</text>
+        <rect x="124" y="0" width="96" height="30" rx="8" fill="#0f172a" stroke="#00f5d4" stroke-width="1" stroke-opacity="0.7"/>
+        <text x="172" y="19" fill="#00f5d4" font-size="11.5" font-weight="600" text-anchor="middle" class="mono">Next.js</text>
 
-      <rect x="232" y="0" width="92" height="30" rx="8" fill="#0f172a" stroke="#c084fc" stroke-width="1" stroke-opacity="0.7"/>
-      <text x="278" y="19" fill="#c084fc" font-size="11.5" font-weight="600" text-anchor="middle" class="mono">Python</text>
+        <rect x="232" y="0" width="92" height="30" rx="8" fill="#0f172a" stroke="#c084fc" stroke-width="1" stroke-opacity="0.7"/>
+        <text x="278" y="19" fill="#c084fc" font-size="11.5" font-weight="600" text-anchor="middle" class="mono">Python</text>
 
-      <rect x="336" y="0" width="92" height="30" rx="8" fill="#0f172a" stroke="#f472b6" stroke-width="1" stroke-opacity="0.7"/>
-      <text x="382" y="19" fill="#f472b6" font-size="11.5" font-weight="600" text-anchor="middle" class="mono">Docker</text>
+        <rect x="336" y="0" width="92" height="30" rx="8" fill="#0f172a" stroke="#f472b6" stroke-width="1" stroke-opacity="0.7"/>
+        <text x="382" y="19" fill="#f472b6" font-size="11.5" font-weight="600" text-anchor="middle" class="mono">Docker</text>
+      </g>
     </g>
 
     <!-- Right Animated Orbital Core -->
