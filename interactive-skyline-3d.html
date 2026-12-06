@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TryHackMe 2025–2026 Interactive 3D Skyline — Anuragtiwari</title>
+  <style>
+    :root {
+      --bg: #050712;
+      --panel: #0b0f24;
+      --border: #312e81;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --teal: #00f5d4;
+      --rose: #f43f5e;
+      --violet: #a855f7;
+      --mono: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #04060e;
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 1040px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 65% 30%, #191642 0%, #0b0f24 55%, #050712 100%);
+      border: 1.5px solid rgba(129, 140, 248, 0.45);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(99, 102, 241, 0.14);
+      overflow: hidden;
+      padding: 22px 26px 18px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .title {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      color: var(--rose);
+    }
+    .subtitle {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .subtitle span.user { color: #7dd3fc; }
+    .kpi {
+      text-align: right;
+    }
+    .kpi-num {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.05;
+      color: #f8fafc;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .kpi-sub .green { color: #34d399; }
+    .kpi-sub .teal { color: var(--teal); }
+    .stage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #c7d2fe;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(99, 102, 241, 0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-top: 8px;
+    }
+    .stage-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 8px var(--teal);
+    }
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 430px;
+      cursor: crosshair;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .tooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 50;
+      background: rgba(9, 12, 30, 0.95);
+      border: 1px solid rgba(56, 189, 248, 0.65);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), 0 0 16px rgba(56, 189, 248, 0.2);
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #f8fafc;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+      min-width: 195px;
+    }
+    .tooltip.visible {
+      opacity: 1;
+      transform: translateY(0px);
+    }
+    .tt-date { color: #7dd3fc; font-weight: 700; margin-bottom: 4px; }
+    .tt-count { font-size: 15px; font-weight: 800; color: #f0abfc; }
+    .tt-tier { font-size: 10.5px; color: #94a3b8; margin-top: 3px; }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(49, 46, 129, 0.6);
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      color: var(--muted);
+    }
+    .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+    .swatch { width: 11px; height: 11px; border-radius: 2px; display: inline-block; }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    button {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: #e2e8f0;
+      background: #131836;
+      border: 1px solid #312e81;
+      border-radius: 7px;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    button:hover {
+      border-color: var(--cyan);
+      background: #1b224b;
+    }
+    button.primary {
+      border-color: rgba(0, 245, 212, 0.55);
+      color: var(--teal);
+    }
+    .note {
+      max-width: 1040px;
+      margin-top: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #64748b;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <div>
+        <div class="title">TRYHACKME 3D SKYLINE // 2025–2026 ACTIVITY (104 WEEKS)</div>
+        <div class="subtitle">
+          tryhackme.com/p/<span class="user">Anuragtiwari</span> • 445-DAY STREAK • TOP 1%
+        </div>
+        <div class="stage-pill">
+          <span class="stage-dot"></span>
+          <span id="stageLabel">STAGE 1/3: INITIALIZING BLANK GRID...</span>
+        </div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num" id="kpiTotal">0</div>
+        <div class="kpi-sub">
+          2025–2026 EVENTS • <span class="green" id="kpiActive">0 ACTIVE DAYS</span> • PEAK <span class="teal">241/DAY</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="canvas-wrap">
+      <canvas id="skylineCanvas"></canvas>
+    </div>
+
+    <div class="footer">
+      <div class="legend">
+        <span>EVENTS/DAY:</span>
+        <span class="leg-item"><span class="swatch" style="background:#171c3a;border:1px solid #312e81"></span>0</span>
+        <span class="leg-item"><span class="swatch" style="background:#38bdf8"></span>1–4</span>
+        <span class="leg-item"><span class="swatch" style="background:#818cf8"></span>5–15</span>
+        <span class="leg-item"><span class="swatch" style="background:#c084fc"></span>16–49</span>
+        <span class="leg-item"><span class="swatch" style="background:#00f5d4"></span>50+ spire</span>
+      </div>
+      <div class="controls">
+        <button class="primary" id="replayBtn">↻ Replay Intro (Blank → Fill → Tilt → 3D)</button>
+        <button id="toggleViewBtn">Switch to 2D Flat</button>
+      </div>
+    </div>
+  </div>
+
+  <p class="note">Hover over any bar or cell to inspect the exact date and TryHackMe events count.</p>
+
+  <div class="tooltip" id="tooltip">
+    <div class="tt-date" id="ttDate"></div>
+    <div class="tt-count" id="ttCount"></div>
+    <div class="tt-tier" id="ttTier"></div>
+    <div class="tt-tier" id="ttMeta" style="color:#cbd5e1;margin-top:4px;"></div>
+  </div>
+
+  <script>
+    const RAW_DATA = {
+      "2025-01-01":1,"2025-01-02":1,"2025-01-03":2,"2025-01-04":2,"2025-01-05":1,"2025-01-06":1,"2025-01-07":1,"2025-01-08":1,"2025-01-09":24,"2025-01-10":3,"2025-01-11":2,"2025-01-12":1,"2025-01-13":3,"2025-01-14":1,"2025-01-15":1,"2025-01-16":1,"2025-01-17":1,"2025-01-18":4,"2025-01-19":1,"2025-01-20":2,"2025-01-21":3,"2025-01-22":2,"2025-01-23":1,"2025-01-24":2,"2025-01-25":1,"2025-01-26":8,"2025-01-27":7,"2025-01-28":4,"2025-01-29":4,"2025-01-30":5,"2025-01-31":1,
+      "2025-02-01":1,"2025-02-02":5,"2025-02-03":3,"2025-02-04":5,"2025-02-05":2,"2025-02-06":6,"2025-02-07":16,"2025-02-08":8,"2025-02-09":5,"2025-02-10":2,"2025-02-11":1,"2025-02-12":1,"2025-02-13":13,"2025-02-14":1,"2025-02-15":5,"2025-02-16":6,"2025-02-17":5,"2025-02-18":26,"2025-02-19":14,"2025-02-20":7,"2025-02-21":4,"2025-02-22":7,"2025-02-23":9,"2025-02-24":9,"2025-02-25":7,"2025-02-26":10,"2025-02-27":12,"2025-02-28":11,
+      "2025-03-01":10,"2025-03-02":15,"2025-03-03":8,"2025-03-04":7,"2025-03-05":5,"2025-03-06":4,"2025-03-07":8,"2025-03-08":18,"2025-03-09":7,"2025-03-10":8,"2025-03-11":20,"2025-03-12":9,"2025-03-13":3,"2025-03-14":3,"2025-03-15":1,"2025-03-16":7,"2025-03-17":9,"2025-03-18":7,"2025-03-19":2,"2025-03-20":4,"2025-03-21":10,"2025-03-22":8,"2025-03-23":9,"2025-03-24":7,"2025-03-25":21,"2025-03-26":23,"2025-03-27":20,"2025-03-28":10,"2025-03-29":2,"2025-03-30":1,"2025-03-31":30,
+      "2025-04-01":13,"2025-04-02":31,"2025-04-03":72,"2025-04-04":18,"2025-04-05":26,"2025-04-06":47,"2025-04-07":7,"2025-04-08":11,"2025-04-09":23,"2025-04-10":39,"2025-04-11":45,"2025-04-12":54,"2025-04-13":76,"2025-04-14":24,"2025-04-15":55,"2025-04-16":137,"2025-04-17":121,"2025-04-18":28,"2025-04-19":38,"2025-04-20":77,"2025-04-21":14,"2025-04-22":55,"2025-04-23":11,"2025-04-24":26,"2025-04-25":3,"2025-04-26":57,"2025-04-27":40,"2025-04-28":10,"2025-04-29":4,"2025-04-30":4,
+      "2025-05-01":11,"2025-05-02":8,"2025-05-03":127,"2025-05-04":31,"2025-05-05":22,"2025-05-06":127,"2025-05-07":78,"2025-05-08":33,"2025-05-09":16,"2025-05-10":62,"2025-05-11":165,"2025-05-12":84,"2025-05-13":70,"2025-05-14":99,"2025-05-15":45,"2025-05-16":66,"2025-05-17":8,"2025-05-18":16,"2025-05-19":175,"2025-05-20":53,"2025-05-21":78,"2025-05-22":15,"2025-05-23":6,"2025-05-24":6,"2025-05-25":14,"2025-05-26":5,"2025-05-27":7,"2025-05-28":21,"2025-05-29":47,"2025-05-30":11,"2025-05-31":10,
+      "2025-06-01":30,"2025-06-02":40,"2025-06-03":241,"2025-06-04":20,"2025-06-05":9,"2025-06-06":114,"2025-06-07":29,"2025-06-08":22,"2025-06-09":121,"2025-06-10":12,"2025-06-11":4,"2025-06-12":8,"2025-06-13":31,"2025-06-14":9,"2025-06-15":14,"2025-06-16":99,"2025-06-17":20,"2025-06-18":11,"2025-06-19":12,"2025-06-20":51,"2025-06-21":32,"2025-06-22":14,"2025-06-23":13,"2025-06-24":23,"2025-06-25":20,"2025-06-26":11,"2025-06-27":8,"2025-06-28":8,"2025-06-29":5,"2025-06-30":8,
+      "2025-07-01":7,"2025-07-02":7,"2025-07-03":11,"2025-07-04":10,"2025-07-05":5,"2025-07-06":14,"2025-07-07":20,"2025-07-08":11,"2025-07-09":6,"2025-07-10":9,"2025-07-11":4,"2025-07-12":9,"2025-07-13":3,"2025-07-14":5,"2025-07-15":4,"2025-07-16":8,"2025-07-17":5,"2025-07-18":4,"2025-07-19":4,"2025-07-20":3,"2025-07-21":3,"2025-07-22":3,"2025-07-23":6,"2025-07-24":6,"2025-07-25":8,"2025-07-26":3,"2025-07-27":12,"2025-07-28":5,"2025-07-29":3,"2025-07-30":4,"2025-07-31":3,
+      "2025-08-01":3,"2025-08-02":5,"2025-08-03":9,"2025-08-04":4,"2025-08-05":3,"2025-08-06":5,"2025-08-07":6,"2025-08-08":3,"2025-08-09":4,"2025-08-10":6,"2025-08-11":7,"2025-08-12":7,"2025-08-13":5,"2025-08-14":3,"2025-08-15":6,"2025-08-16":4,"2025-08-17":3,"2025-08-18":3,"2025-08-19":4,"2025-08-20":3,"2025-08-21":3,"2025-08-22":3,"2025-08-23":10,"2025-08-24":3,"2025-08-25":3,"2025-08-26":3,"2025-08-27":3,"2025-08-28":3,"2025-08-29":4,"2025-08-30":4,"2025-08-31":4,
+      "2025-09-01":5,"2025-09-02":3,"2025-09-03":3,"2025-09-04":4,"2025-09-05":3,"2025-09-07":17,"2025-09-08":4,"2025-09-09":17,"2025-09-10":5,"2025-09-11":10,"2025-09-12":8,"2025-09-13":3,"2025-09-14":4,"2025-09-15":18,"2025-09-16":5,"2025-09-17":5,"2025-09-18":3,"2025-09-19":4,"2025-09-20":5,"2025-09-21":3,"2025-09-22":3,"2025-09-23":3,"2025-09-24":3,"2025-09-25":6,"2025-09-26":4,"2025-09-27":3,"2025-09-28":3,"2025-09-29":3,"2025-09-30":3,
+      "2025-10-01":4,"2025-10-02":7,"2025-10-03":3,"2025-10-04":3,"2025-10-05":4,"2025-10-06":5,"2025-10-07":5,"2025-10-08":3,"2025-10-09":4,"2025-10-10":7,"2025-10-11":3,"2025-10-12":3,"2025-10-13":3,"2025-10-14":3,"2025-10-15":2,"2025-10-16":3,"2025-10-17":3,"2025-10-18":4,"2025-10-19":3,"2025-10-20":5,"2025-10-21":3,"2025-10-22":4,"2025-10-23":3,"2025-10-24":11,"2025-10-25":6,"2025-10-26":3,"2025-10-27":8,"2025-10-28":4,"2025-10-29":3,"2025-10-30":5,"2025-10-31":3,
+      "2025-11-01":4,"2025-11-02":3,"2025-11-03":5,"2025-11-04":4,"2025-11-05":5,"2025-11-07":9,"2025-11-08":7,"2025-11-09":3,"2025-11-10":7,"2025-11-11":5,"2025-11-12":3,"2025-11-13":3,"2025-11-14":3,"2025-11-15":3,"2025-11-16":3,"2025-11-17":3,"2025-11-18":6,"2025-11-19":3,"2025-11-20":3,"2025-11-21":3,"2025-11-22":6,"2025-11-23":3,"2025-11-24":3,"2025-11-25":3,"2025-11-26":3,"2025-11-27":3,"2025-11-28":5,"2025-11-29":3,"2025-11-30":5,
+      "2025-12-01":4,"2025-12-02":4,"2025-12-03":3,"2025-12-04":3,"2025-12-05":3,"2025-12-06":3,"2025-12-07":3,"2025-12-08":3,"2025-12-09":3,"2025-12-10":3,"2025-12-11":3,"2025-12-12":3,"2025-12-13":6,"2025-12-14":2,"2025-12-15":3,"2025-12-16":3,"2025-12-17":3,"2025-12-18":3,"2025-12-19":3,"2025-12-20":3,"2025-12-21":3,"2025-12-22":3,"2025-12-23":7,"2025-12-24":5,"2025-12-25":6,"2025-12-26":3,"2025-12-27":4,"2025-12-28":3,"2025-12-29":5,"2025-12-30":34,"2025-12-31":21,
+      "2026-01-01":5,"2026-01-02":33,"2026-01-03":13,"2026-01-04":9,"2026-01-05":5,"2026-01-06":21,"2026-01-07":5,"2026-01-08":3,"2026-01-09":5,"2026-01-10":6,"2026-01-11":4,"2026-01-12":6,"2026-01-13":5,"2026-01-14":31,"2026-01-15":4,"2026-01-16":19,"2026-01-17":7,"2026-01-18":4,"2026-01-19":17,"2026-01-20":16,"2026-01-21":3,"2026-01-22":15,"2026-01-23":5,"2026-01-24":5,"2026-01-25":3,"2026-01-26":5,"2026-01-27":7,"2026-01-28":4,"2026-01-29":7,"2026-01-30":5,"2026-01-31":6,
+      "2026-02-01":3,"2026-02-02":16,"2026-02-03":9,"2026-02-04":15,"2026-02-05":7,"2026-02-06":29,"2026-02-07":3,"2026-02-08":5,"2026-02-09":4,"2026-02-10":10,"2026-02-11":15,"2026-02-12":6,"2026-02-13":4,"2026-02-14":4,"2026-02-15":5,"2026-02-16":5,"2026-02-17":9,"2026-02-18":8,"2026-02-19":8,"2026-02-20":10,"2026-02-21":6,"2026-02-22":4,"2026-02-23":3,"2026-02-24":20,"2026-02-25":5,"2026-02-26":4,"2026-02-27":13,"2026-02-28":3,
+      "2026-03-01":3,"2026-03-02":4,"2026-03-03":4,"2026-03-04":3,"2026-03-05":6,"2026-03-06":7,"2026-03-07":4,"2026-03-08":3,"2026-03-09":5,"2026-03-10":3,"2026-03-11":13,"2026-03-12":7,"2026-03-13":3,"2026-03-14":5,"2026-03-15":4,"2026-03-16":4,"2026-03-17":4,"2026-03-18":4,"2026-03-19":5,"2026-03-20":4,"2026-03-21":7,"2026-03-22":4,"2026-03-23":4,"2026-03-24":4,"2026-03-25":5,"2026-03-26":4,"2026-03-27":5,"2026-03-28":3,"2026-03-29":4,"2026-03-30":5,"2026-03-31":6,
+      "2026-04-01":6,"2026-04-02":5,"2026-04-03":4,"2026-04-04":7,"2026-04-05":4,"2026-04-06":5,"2026-04-07":7,"2026-04-08":3,"2026-04-09":5,"2026-04-10":6,"2026-04-11":5,"2026-04-12":5,"2026-04-13":7,"2026-04-14":4,"2026-04-15":5,"2026-04-16":3,"2026-04-17":5,"2026-04-18":3,"2026-04-20":6,"2026-04-21":5,"2026-04-22":3,"2026-04-23":4,"2026-04-24":4,"2026-04-25":5,"2026-04-26":4,"2026-04-27":4,"2026-04-28":6,"2026-04-29":5,"2026-04-30":3,
+      "2026-05-01":4,"2026-05-02":4,"2026-05-03":4,"2026-05-04":4,"2026-05-05":5,"2026-05-06":3,"2026-05-07":5,"2026-05-08":4,"2026-05-09":9,"2026-05-10":6,"2026-05-11":3,"2026-05-12":4,"2026-05-13":4,"2026-05-14":4,"2026-05-15":7,"2026-05-16":7,"2026-05-17":3,"2026-05-18":6,"2026-05-19":6,"2026-05-20":8,"2026-05-21":4,"2026-05-22":3,"2026-05-23":3,"2026-05-24":4,"2026-05-25":8,"2026-05-26":5,"2026-05-27":4,"2026-05-28":4,"2026-05-29":3,"2026-05-30":3,"2026-05-31":3,
+      "2026-06-01":6,"2026-06-02":8,"2026-06-03":4,"2026-06-04":3,"2026-06-05":3,"2026-06-06":3,"2026-06-07":4,"2026-06-08":6,"2026-06-09":3,"2026-06-10":3,"2026-06-11":3,"2026-06-12":7,"2026-06-13":3,"2026-06-14":5,"2026-06-15":7,"2026-06-16":3,"2026-06-17":3,"2026-06-18":3,"2026-06-19":3,"2026-06-20":4,"2026-06-21":5,"2026-06-23":6,"2026-06-24":3,"2026-06-25":3,"2026-06-26":4,"2026-06-27":6,"2026-06-28":7,"2026-06-29":10,"2026-06-30":8,
+      "2026-07-01":3,"2026-07-02":5,"2026-07-03":3,"2026-07-04":3,"2026-07-05":3,"2026-07-06":6,"2026-07-07":5,"2026-07-08":5,"2026-07-09":4,"2026-07-10":3,"2026-07-11":4,"2026-07-12":6,"2026-07-13":4,"2026-07-14":4,"2026-07-15":4,"2026-07-16":3,"2026-07-17":4,"2026-07-18":4,"2026-07-19":3,"2026-07-20":4,"2026-07-21":5,"2026-07-22":8,"2026-07-23":11,"2026-07-24":3,"2026-07-25":3,"2026-07-26":3,"2026-07-27":6,"2026-07-28":5,"2026-07-29":5,"2026-07-30":6,"2026-07-31":5,
+      "2026-08-01":3,"2026-08-02":3,"2026-08-03":3,"2026-08-04":4,"2026-08-05":4,"2026-08-06":4,"2026-08-07":13,"2026-08-08":5,"2026-08-09":3,"2026-08-10":4,"2026-08-11":6,"2026-08-12":3,"2026-08-13":3,"2026-08-14":3,"2026-08-15":3,"2026-08-16":4,"2026-08-17":4,"2026-08-18":5,"2026-08-19":3,"2026-08-20":8,"2026-08-21":7,"2026-08-22":5,"2026-08-23":3,"2026-08-24":3,"2026-08-25":4,"2026-08-26":5,"2026-08-27":8,"2026-08-28":6,"2026-08-29":5,"2026-08-30":6,"2026-08-31":3,
+      "2026-09-01":3,"2026-09-02":5,"2026-09-03":3,"2026-09-04":4,"2026-09-05":3,"2026-09-06":5,"2026-09-07":3,"2026-09-08":3,"2026-09-09":6,"2026-09-10":8,"2026-09-11":13,"2026-09-12":3,"2026-09-13":4,"2026-09-14":5,"2026-09-15":4,"2026-09-16":3,"2026-09-17":6,"2026-09-18":4,"2026-09-19":6,"2026-09-20":4,"2026-09-21":3,"2026-09-22":8,"2026-09-23":5,"2026-09-24":7,"2026-09-25":5,"2026-09-26":3,"2026-09-27":3,"2026-09-28":3,"2026-09-29":5,"2026-09-30":7,
+      "2026-10-01":5,"2026-10-02":5,"2026-10-04":3,"2026-10-05":3,"2026-10-06":5,"2026-10-07":4,"2026-10-08":4,"2026-10-09":3,"2026-10-10":3,"2026-10-11":3,"2026-10-12":4,"2026-10-13":4,"2026-10-14":3,"2026-10-15":3,"2026-10-16":3,"2026-10-17":2,"2026-10-18":3,"2026-10-19":3,"2026-10-20":4,"2026-10-21":6,"2026-10-22":6,"2026-10-23":5,"2026-10-24":6,"2026-10-25":3,"2026-10-26":4,"2026-10-27":2,"2026-10-28":2,"2026-10-29":3,"2026-10-30":4,"2026-10-31":4,
+      "2026-11-01":3,"2026-11-02":6,"2026-11-03":3,"2026-11-04":5,"2026-11-05":3,"2026-11-06":3,"2026-11-07":3,"2026-11-08":4,"2026-11-09":4,"2026-11-10":3,"2026-11-11":3,"2026-11-12":3,"2026-11-13":5,"2026-11-14":3,"2026-11-15":3,"2026-11-16":4,"2026-11-17":5,"2026-11-18":4,"2026-11-19":3,"2026-11-20":6,"2026-11-21":4,"2026-11-22":4,"2026-11-23":3,"2026-11-24":3,"2026-11-25":3,"2026-11-26":3,"2026-11-27":4,"2026-11-28":3,"2026-11-29":2,"2026-11-30":9,
+      "2026-12-01":3,"2026-12-03":5,"2026-12-04":3,"2026-12-05":4
+    };
+
+    // Build 104 weeks x 7 days ending Sat Dec 5, 2026
+    const end = new Date(Date.UTC(2026, 11, 5));
+    const start = new Date(end.getTime() - (104 * 7 - 1) * 86400000);
+    const cells = [];
+    let year1Split = 55;
+    for (let w = 0; w < 104; w++) {
+      for (let d = 0; d < 7; d++) {
+        const dt = new Date(start.getTime() + (w * 7 + d) * 86400000);
+        const iso = dt.toISOString().slice(0, 10);
+        if (dt.getUTCFullYear() === 2026 && dt.getUTCMonth() === 0 && dt.getUTCDate() <= 7) {
+          year1Split = Math.min(year1Split, w);
+        }
+        cells.push({ w, d, date: iso, dt, count: RAW_DATA[iso] || 0 });
+      }
+    }
+
+    const logMax = Math.log1p(241);
+    const canvas = document.getElementById('skylineCanvas');
+    const ctx = canvas.getContext('2d');
+    const tooltip = document.getElementById('tooltip');
+    const ttDate = document.getElementById('ttDate');
+    const ttCount = document.getElementById('ttCount');
+    const ttTier = document.getElementById('ttTier');
+    const ttMeta = document.getElementById('ttMeta');
+    const noteEl = document.querySelector('.note');
+    const kpiTotal = document.getElementById('kpiTotal');
+    const kpiActive = document.getElementById('kpiActive');
+    const stageLabel = document.getElementById('stageLabel');
+    const replayBtn = document.getElementById('replayBtn');
+    const toggleViewBtn = document.getElementById('toggleViewBtn');
+
+    function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+    function easeInOutCubic(t) { return t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2; }
+    function lerp(a, b, t) { return a + (b - a) * t; }
+
+    function palette(cnt) {
+      if (cnt <= 0) return { top: '#171c3a', left: '#0f1329', right: '#0a0d1f', label: 'Inactive day' };
+      if (cnt <= 4) return { top: '#38bdf8', left: '#0284c7', right: '#0369a1', label: 'Tier 1 • Low-rise (1–4)' };
+      if (cnt <= 15) return { top: '#818cf8', left: '#4f46e5', right: '#3730a3', label: 'Tier 2 • Mid-rise (5–15)' };
+      if (cnt <= 49) return { top: '#c084fc', left: '#9333ea', right: '#6b21a8', label: 'Tier 3 • High-rise (16–49)' };
+      return { top: '#00f5d4', left: '#f43f5e', right: '#9333ea', label: 'Tier 4 • 50+ Neon Spire' };
+    }
+
+    let animStart = performance.now();
+    let target3D = true;
+    let manualTilt = null;
+    let hoveredCell = null;
+    let hitPolys = [];
+
+    function resize() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function drawFrame(now) {
+      const elapsed = (now - animStart) / 1000;
+      const W = canvas.clientWidth;
+      const H = canvas.clientHeight;
+      ctx.clearRect(0, 0, W, H);
+
+      // Animation timeline:
+      // 0.0 - 0.7s: Blank grid
+      // 0.7 - 3.1s: Progressive fill from week 0 -> 103
+      // 3.1 - 5.0s: Tilt 2D -> 3D isometric + extrude upward
+      let fillProgress = Math.max(0, Math.min(1, (elapsed - 0.7) / 2.4));
+      let tiltProgress = Math.max(0, Math.min(1, (elapsed - 3.1) / 1.9));
+      let extrudeProgress = Math.max(0, Math.min(1, (elapsed - 3.4) / 1.8));
+
+      if (manualTilt !== null) {
+        fillProgress = 1;
+        tiltProgress = manualTilt;
+        extrudeProgress = manualTilt;
+      }
+
+      const tilt = easeInOutCubic(tiltProgress);
+      const extrude = easeOutCubic(extrudeProgress);
+
+      if (manualTilt === null) {
+        if (elapsed < 0.7) stageLabel.textContent = 'STAGE 1/4: BLANK 104-WEEK GRID';
+        else if (fillProgress < 1) stageLabel.textContent = 'STAGE 2/4: FILLING 2025–2026 ACTIVITY...';
+        else if (extrudeProgress < 1) stageLabel.textContent = 'STAGE 3/4: TILTING & EXTRUDING INTO 3D SKYLINE...';
+        else stageLabel.textContent = 'STAGE 4/4: INTERACTIVE 3D SKYLINE • HOVER ANY BUILDING';
+      }
+
+      // Interpolate basis vectors between 2D Flat Grid (tilt=0) and 3D Isometric (tilt=1)
+      const scaleX = W / 960;
+      const scaleY = H / 430;
+      const sc = Math.min(scaleX, scaleY);
+
+      const ox2 = 52 * scaleX, oy2 = 165 * scaleY;
+      const ux2 = 8.3 * scaleX, uy2 = 0;
+      const vx2 = 0, vy2 = 12.5 * scaleY;
+
+      const ox3 = 176 * sc + (W - 960 * sc) * 0.5, oy3 = 135 * sc;
+      const ux3 = 6.55 * sc, uy3 = 2.25 * sc;
+      const vx3 = -11.8 * sc, vy3 = 5.4 * sc;
+
+      const ox = lerp(ox2, ox3, tilt);
+      const oy = lerp(oy2, oy3, tilt);
+      const ux = lerp(ux2, ux3, tilt);
+      const uy = lerp(uy2, uy3, tilt);
+      const vx = lerp(vx2, vx3, tilt);
+      const vy = lerp(vy2, vy3, tilt);
+
+      const dx_w = 0.39 * ux, dy_w = 0.39 * uy;
+      const dx_d = 0.39 * vx, dy_d = 0.39 * vy;
+
+      // Update live KPI counters during fill
+      let shownEvents = 0;
+      let shownDays = 0;
+      const revealedWeek = fillProgress * 104;
+
+      hitPolys = [];
+
+      // Floor outline
+      const p00 = [ox - 10, oy - 6];
+      const p10 = [ox + 104 * ux + 8, oy + 104 * uy - 4];
+      const p11 = [ox + 104 * ux + 7 * vx + 6, oy + 104 * uy + 7 * vy + 10];
+      const p01 = [ox + 7 * vx - 10, oy + 7 * vy + 8];
+      ctx.beginPath();
+      ctx.moveTo(p00[0], p00[1]);
+      ctx.lineTo(p10[0], p10[1]);
+      ctx.lineTo(p11[0], p11[1]);
+      ctx.lineTo(p01[0], p01[1]);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(7, 10, 24, 0.85)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(49, 46, 129, 0.9)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Year 2025 / 2026 divider
+      const mTop = [ox + (year1Split - 0.5) * ux, oy + (year1Split - 0.5) * uy - 4];
+      const mBot = [ox + (year1Split - 0.5) * ux + 6.5 * vx, oy + (year1Split - 0.5) * uy + 6.5 * vy + 6];
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = 'rgba(244, 63, 94, 0.75)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(mTop[0], mTop[1]);
+      ctx.lineTo(mBot[0], mBot[1]);
+      ctx.stroke();
+      ctx.restore();
+
+      // Year labels
+      ctx.font = '700 11px "Fira Code", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#7dd3fc';
+      ctx.fillText('◀ 2025 (5,218 EVENTS)', ox + 26 * ux + 7.4 * vx, oy + 26 * uy + 7.4 * vy + 22);
+      ctx.fillStyle = '#f0abfc';
+      ctx.fillText('2026 (1,748 EVENTS) ▶', ox + 80 * ux + 7.4 * vx, oy + 80 * uy + 7.4 * vy + 22);
+
+      // Draw all 728 cells back-to-front
+      for (let i = 0; i < cells.length; i++) {
+        const cell = cells[i];
+        const isFilled = cell.w < revealedWeek;
+        const cnt = isFilled ? cell.count : 0;
+
+        if (isFilled && cell.count > 0) {
+          shownEvents += cell.count;
+          shownDays += 1;
+        }
+
+        const cx = ox + cell.w * ux + cell.d * vx;
+        const cy = oy + cell.w * uy + cell.d * vy;
+
+        const tx = cx - dx_w - dx_d, ty = cy - dy_w - dy_d;
+        const rx = cx + dx_w - dx_d, ry = cy + dy_w - dy_d;
+        const fx = cx + dx_w + dx_d, fy = cy + dy_w + dy_d;
+        const lx = cx - dx_w + dx_d, ly = cy - dy_w + dy_d;
+
+        const targetH = cnt <= 0 ? (2 * tilt) : (7.0 + (Math.log1p(cnt) / logMax) * 86.0) * sc;
+        const h = targetH * extrude;
+
+        const pal = palette(cnt);
+        const isHover = hoveredCell && hoveredCell.date === cell.date;
+
+        const tty = ty - h, rry = ry - h, ffy = fy - h, lly = ly - h;
+
+        // Vertical sides (visible as soon as h > 0.5)
+        if (h > 0.5) {
+          ctx.beginPath();
+          ctx.moveTo(lx, lly); ctx.lineTo(fx, ffy); ctx.lineTo(fx, fy); ctx.lineTo(lx, ly);
+          ctx.closePath();
+          ctx.fillStyle = isHover ? '#ffffff' : pal.left;
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.moveTo(fx, ffy); ctx.lineTo(rx, rry); ctx.lineTo(rx, ry); ctx.lineTo(fx, fy);
+          ctx.closePath();
+          ctx.fillStyle = isHover ? '#cbd5e1' : pal.right;
+          ctx.fill();
+        }
+
+        // Top face
+        ctx.beginPath();
+        ctx.moveTo(tx, tty); ctx.lineTo(rx, rry); ctx.lineTo(fx, ffy); ctx.lineTo(lx, lly);
+        ctx.closePath();
+        ctx.fillStyle = isHover ? '#ffffff' : pal.top;
+        ctx.fill();
+        if (isHover || cnt <= 0) {
+          ctx.strokeStyle = isHover ? '#00f5d4' : '#0b0f24';
+          ctx.lineWidth = isHover ? 1.5 : 0.4;
+          ctx.stroke();
+        }
+
+        // Glowing spire pulse on 50+ days
+        if (cnt >= 50 && extrude > 0.85) {
+          const pulse = 0.65 + 0.35 * Math.sin(now * 0.004 + cell.w);
+          ctx.beginPath();
+          ctx.arc((tx + fx) * 0.5, (tty + ffy) * 0.5 - 3, 2.5 * pulse + 1, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(0, 245, 212, ${pulse})`;
+          ctx.fill();
+        }
+
+        // Save bounding polygon for mouse hit-testing (top cap + front prism)
+        hitPolys.push({
+          cell,
+          poly: [
+            [tx, tty],
+            [rx, rry],
+            [rx, ry],
+            [fx, fy],
+            [lx, ly],
+            [lx, lly],
+          ],
+        });
+      }
+
+      kpiTotal.textContent = shownEvents.toLocaleString();
+      kpiActive.textContent = `${shownDays} ACTIVE DAYS`;
+
+      requestAnimationFrame(drawFrame);
+    }
+
+    function pointInPoly(x, y, poly) {
+      let inside = false;
+      for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        const xi = poly[i][0], yi = poly[i][1];
+        const xj = poly[j][0], yj = poly[j][1];
+        const intersect = ((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / ((yj - yi) || 1e-6) + xi);
+        if (intersect) inside = !inside;
+      }
+      return inside;
+    }
+
+    canvas.addEventListener('mousemove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+
+      let found = null;
+      // Search front-to-back (reverse draw order) so foreground towers win!
+      for (let i = hitPolys.length - 1; i >= 0; i--) {
+        if (pointInPoly(mx, my, hitPolys[i].poly)) {
+          found = hitPolys[i].cell;
+          break;
+        }
+      }
+
+      hoveredCell = found;
+      if (found) {
+        const pal = palette(found.count);
+        const formatted = found.dt.toLocaleDateString('en-US', {
+          weekday: 'short', year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC'
+        });
+        const yr = found.dt.getUTCFullYear();
+        const yrWeek = found.w < year1Split ? found.w + 1 : found.w - year1Split + 1;
+        const pctPeak = Math.round((found.count / 241) * 100);
+        ttDate.textContent = formatted;
+        ttCount.textContent = `${found.count} TryHackMe event${found.count === 1 ? '' : 's'}`;
+        ttTier.textContent = pal.label;
+        ttMeta.textContent = `${yr} • Week ${yrWeek} • ${pctPeak}% of 241 peak`;
+        noteEl.textContent = `Inspecting ${formatted} — ${found.count} TryHackMe event${found.count === 1 ? '' : 's'} (${pal.label})`;
+        tooltip.style.left = `${Math.min(e.clientX + 16, window.innerWidth - 235)}px`;
+        tooltip.style.top = `${Math.max(e.clientY - 88, 12)}px`;
+        tooltip.classList.add('visible');
+      } else {
+        noteEl.textContent = 'Hover over any 3D bar or cell to inspect the exact date and TryHackMe events count.';
+        tooltip.classList.remove('visible');
+      }
+    });
+
+    canvas.addEventListener('mouseleave', () => {
+      hoveredCell = null;
+      tooltip.classList.remove('visible');
+    });
+
+    replayBtn.addEventListener('click', () => {
+      manualTilt = null;
+      target3D = true;
+      toggleViewBtn.textContent = 'Switch to 2D Flat';
+      animStart = performance.now();
+    });
+
+    toggleViewBtn.addEventListener('click', () => {
+      target3D = !target3D;
+      manualTilt = target3D ? 1 : 0;
+      toggleViewBtn.textContent = target3D ? 'Switch to 2D Flat' : 'Switch to 3D Skyline';
+      stageLabel.textContent = target3D
+        ? 'STAGE 4/4: INTERACTIVE 3D SKYLINE • HOVER ANY BUILDING'
+        : '2D HEATMAP VIEW • HOVER ANY CELL';
+    });
+
+    requestAnimationFrame(drawFrame);
+  </script>
+</body>
+</html>
