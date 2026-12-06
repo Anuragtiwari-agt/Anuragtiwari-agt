@@ -14,8 +14,11 @@
 
 <!-- ==================== CONNECT BADGES ==================== -->
 <p align="center">
-  <a href="https://linkedin.com/in/YOUR_LINKEDIN_USERNAME" target="_blank">
+  <a href="https://www.linkedin.com/in/anurag-tiwari-99064324b" target="_blank">
     <img src="https://img.shields.io/badge/LinkedIn-0f172a?style=for-the-badge&logo=linkedin&logoColor=38bdf8" alt="LinkedIn" />
+  </a>
+  <a href="https://anuragti.co.in" target="_blank">
+    <img src="https://img.shields.io/badge/Website-0f172a?style=for-the-badge&logo=googlechrome&logoColor=c084fc" alt="Website" />
   </a>
   <a href="mailto:tiwarianurag48048@gmail.com">
     <img src="https://img.shields.io/badge/Email-0f172a?style=for-the-badge&logo=gmail&logoColor=f472b6" alt="Email" />
@@ -47,6 +50,7 @@ developer:
   name: Anurag Tiwari
   handle: "@Anuragtiwari-agt"
   role: Full-Stack Engineer
+  web: https://anuragti.co.in
 
 focus:
   - Interactive Web & 3D Interfaces
@@ -71,17 +75,10 @@ superpower: Turning complex ideas into fast, shippable products
 
 ---
 
-### 📊 Live Telemetry & Activity
+### 🔥 Contribution Streak
 
 <div align="center">
-
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=Anuragtiwari-agt&show_icons=true&theme=tokyonight&hide_border=true&count_private=true&include_all_commits=true" height="170" alt="GitHub Stats" />
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=Anuragtiwari-agt&theme=tokyonight&hide_border=true" height="170" alt="GitHub Streak" />
-</p>
-
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=Anuragtiwari-agt&theme=tokyo-night&hide_border=true&area=true" width="100%" alt="Contribution Activity Graph" />
-
+  <img src="https://github-readme-streak-stats.herokuapp.com/?user=Anuragtiwari-agt&theme=tokyonight&hide_border=true" height="175" alt="GitHub Streak" />
 </div>
 
 ---
