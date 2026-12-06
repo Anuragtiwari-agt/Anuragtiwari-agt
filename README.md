@@ -110,10 +110,12 @@ active_orbits:
 
 <div align="center">
 
-<!-- Self-Hosted Complete 2-Year (2025-2026) TryHackMe 3D Isometric Building Chart (Auto-updated via .github/workflows/skyline-2yr.yml) -->
+<!-- Self-Hosted Animated 2-Year (2025-2026) TryHackMe 3D Isometric Building Chart (Auto-updated via .github/workflows/skyline-2yr.yml) -->
 <a href="https://tryhackme.com/p/Anuragtiwari" target="_blank">
-  <img src="./assets/cosmic-skyline-2yr.svg" alt="TryHackMe 2025-2026 3D Isometric Building Chart" width="100%" />
+  <img src="./assets/cosmic-skyline-2yr-animated.svg" alt="TryHackMe 2025-2026 Animated 3D Isometric Building Chart" width="100%" />
 </a>
+
+<sub>Interactive 3D hover source included in <a href="./interactive-skyline-3d.html"><code>interactive-skyline-3d.html</code></a></sub>
 
 <br/><br/>
 
