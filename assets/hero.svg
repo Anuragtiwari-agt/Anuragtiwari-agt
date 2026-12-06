@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="heroBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080b18"/>
+      <stop offset="50%" stop-color="#10132b"/>
+      <stop offset="100%" stop-color="#071222"/>
+    </linearGradient>
+    <radialGradient id="auroraGlow1" cx="22%" cy="28%" r="55%">
+      <stop offset="0%" stop-color="#00f5d4" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#00f5d4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="auroraGlow2" cx="82%" cy="55%" r="50%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="45%" stop-color="#38bdf8"/>
+      <stop offset="80%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#00f5d4"/>
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f5d4" stop-opacity="0.6"/>
+      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#f472b6" stop-opacity="0.6"/>
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="heroClip">
+      <rect x="2" y="2" width="896" height="296" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif; }
+    .mono { font-family: 'Fira Code', 'JetBrains Mono', 'Consolas', monospace; }
+    @keyframes spinCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    @keyframes ping {
+      0% { transform: scale(1); opacity: 0.9; }
+      80%, 100% { transform: scale(2.4); opacity: 0; }
+    }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @keyframes gridFlow {
+      to { stroke-dashoffset: -40; }
+    }
+    @keyframes scanSweep {
+      0% { transform: translateY(0px); opacity: 0; }
+      15% { opacity: 0.28; }
+      85% { opacity: 0.28; }
+      100% { transform: translateY(296px); opacity: 0; }
+    }
+    .orbit1 { animation: spinCW 20s linear infinite; transform-origin: 735px 148px; }
+    .orbit2 { animation: spinCCW 13s linear infinite; transform-origin: 735px 148px; }
+    .float { animation: floatY 4.5s ease-in-out infinite; }
+    .tw1 { animation: pulse 3.2s ease-in-out infinite; }
+    .tw2 { animation: pulse 4.1s ease-in-out infinite 1s; }
+    .live-ping { animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite; transform-box: fill-box; transform-origin: center; }
+    .cursor { animation: blink 1s step-end infinite; }
+    .flow { stroke-dasharray: 8 12; animation: gridFlow 2.6s linear infinite; }
+    .scan { animation: scanSweep 6s linear infinite; }
+  </style>
+
+  <g clip-path="url(#heroClip)">
+    <!-- Base & Aurora -->
+    <rect x="0" y="0" width="900" height="300" fill="url(#heroBg)"/>
+    <rect x="0" y="0" width="900" height="300" fill="url(#auroraGlow1)"/>
+    <rect x="0" y="0" width="900" height="300" fill="url(#auroraGlow2)"/>
+
+    <!-- Perspective Horizon Grid -->
+    <g stroke="#38bdf8" stroke-width="0.7" opacity="0.18">
+      <line x1="0" y1="232" x2="900" y2="232"/>
+      <line x1="0" y1="254" x2="900" y2="254"/>
+      <line x1="0" y1="278" x2="900" y2="278"/>
+      <line x1="450" y1="205" x2="60" y2="300" class="flow"/>
+      <line x1="450" y1="205" x2="250" y2="300" class="flow"/>
+      <line x1="450" y1="205" x2="450" y2="300" class="flow"/>
+      <line x1="450" y1="205" x2="650" y2="300" class="flow"/>
+      <line x1="450" y1="205" x2="840" y2="300" class="flow"/>
+    </g>
+
+    <!-- Twinkling Background Stars -->
+    <g fill="#e2e8f0">
+      <circle cx="520" cy="48" r="1.4" class="tw1"/>
+      <circle cx="605" cy="76" r="1.8" class="tw2"/>
+      <circle cx="848" cy="44" r="1.5" class="tw1"/>
+      <circle cx="860" cy="240" r="1.4" class="tw2"/>
+      <circle cx="555" cy="212" r="1.3" class="tw1"/>
+    </g>
+
+    <!-- Top Status Pill -->
+    <g transform="translate(46, 36)">
+      <rect x="0" y="0" width="278" height="28" rx="14" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <circle cx="18" cy="14" r="4" fill="#00f5d4" class="live-ping"/>
+      <circle cx="18" cy="14" r="4" fill="#00f5d4"/>
+      <text x="32" y="18" fill="#cbd5e1" font-size="11.5" class="mono">~/Anuragtiwari-agt <tspan fill="#00f5d4">• online</tspan></text>
+    </g>
+
+    <!-- Main Title -->
+    <text x="46" y="124" fill="url(#titleGrad)" font-size="48" font-weight="800" letter-spacing="-1" filter="url(#softGlow)" class="sans">
+      Anurag Tiwari
+    </text>
+
+    <!-- Terminal Subtitle -->
+    <text x="48" y="160" fill="#cbd5e1" font-size="16" class="mono">
+      &gt; Full-Stack Engineer // Cloud, AI &amp; Interactive Web<tspan fill="#00f5d4" class="cursor">_</tspan>
+    </text>
+
+    <!-- Stack Pills -->
+    <g transform="translate(46, 192)" class="float">
+      <rect x="0" y="0" width="112" height="30" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.7"/>
+      <text x="56" y="19" fill="#38bdf8" font-size="11.5" font-weight="600" text-anchor="middle" class="mono">TypeScript</text>
+
+      <rect x="124" y="0" width="96" height="30" rx="8" fill="#0f172a" stroke="#00f5d4" stroke-width="1" stroke-opacity="0.7"/>
+      <text x="172" y="19" fill="#00f5d4" font-size="11.5" font-weight="600" text-anchor="middle" class="mono">Next.js</text>
+
+      <rect x="232" y="0" width="92" height="30" rx="8" fill="#0f172a" stroke="#c084fc" stroke-width="1" stroke-opacity="0.7"/>
+      <text x="278" y="19" fill="#c084fc" font-size="11.5" font-weight="600" text-anchor="middle" class="mono">Python</text>
+
+      <rect x="336" y="0" width="92" height="30" rx="8" fill="#0f172a" stroke="#f472b6" stroke-width="1" stroke-opacity="0.7"/>
+      <text x="382" y="19" fill="#f472b6" font-size="11.5" font-weight="600" text-anchor="middle" class="mono">Docker</text>
+    </g>
+
+    <!-- Right Animated Orbital Core -->
+    <circle cx="735" cy="148" r="88" fill="none" stroke="#6366f1" stroke-width="1" stroke-dasharray="4 6" opacity="0.5"/>
+    <circle cx="735" cy="148" r="56" fill="none" stroke="#00f5d4" stroke-width="1" opacity="0.4"/>
+    <circle cx="735" cy="148" r="27" fill="#131a36" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="735" y="153" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle" class="mono">AGT</text>
+
+    <g class="orbit1">
+      <circle cx="735" cy="60" r="13" fill="#0b1120" stroke="#00f5d4" stroke-width="1.5"/>
+      <text x="735" y="64" fill="#00f5d4" font-size="9" font-weight="700" text-anchor="middle" class="mono">TS</text>
+
+      <circle cx="735" cy="236" r="13" fill="#0b1120" stroke="#f472b6" stroke-width="1.5"/>
+      <text x="735" y="240" fill="#f472b6" font-size="9" font-weight="700" text-anchor="middle" class="mono">AI</text>
+    </g>
+
+    <g class="orbit2">
+      <circle cx="791" cy="148" r="11" fill="#0b1120" stroke="#818cf8" stroke-width="1.5"/>
+      <text x="791" y="152" fill="#818cf8" font-size="8.5" font-weight="700" text-anchor="middle" class="mono">GO</text>
+
+      <circle cx="679" cy="148" r="11" fill="#0b1120" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="679" y="152" fill="#38bdf8" font-size="8.5" font-weight="700" text-anchor="middle" class="mono">PY</text>
+    </g>
+
+    <!-- Scanline -->
+    <rect x="0" y="0" width="900" height="2" fill="#00f5d4" class="scan"/>
+  </g>
+
+  <rect x="2" y="2" width="896" height="296" rx="18" fill="none" stroke="url(#borderGrad)" stroke-width="1.5"/>
+</svg>
