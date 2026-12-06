@@ -106,12 +106,14 @@ active_orbits:
 
 ---
 
-### 🏙️ 2-Year 3D Contribution Skyline &amp; Activity Chart
+### 🏙️ TryHackMe 2-Year 3D Contribution Skyline &amp; Activity Chart
 
 <div align="center">
 
-<!-- Self-Hosted Complete 2-Year (104-Week) 3D Isometric Building Chart (Auto-updated via .github/workflows/skyline-2yr.yml) -->
-<img src="./assets/cosmic-skyline-2yr.svg" alt="Complete 2-Year 3D Isometric Building Chart" width="100%" />
+<!-- Self-Hosted Complete 2-Year (2025-2026) TryHackMe 3D Isometric Building Chart (Auto-updated via .github/workflows/skyline-2yr.yml) -->
+<a href="https://tryhackme.com/p/Anuragtiwari" target="_blank">
+  <img src="./assets/cosmic-skyline-2yr.svg" alt="TryHackMe 2025-2026 3D Isometric Building Chart" width="100%" />
+</a>
 
 <br/><br/>
 
