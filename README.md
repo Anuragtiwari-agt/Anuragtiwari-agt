@@ -26,7 +26,7 @@
   <a href="https://github.com/Anuragtiwari-agt/Portfolio" target="_blank">
     <img src="https://img.shields.io/badge/Portfolio-0f132e?style=for-the-badge&logo=github&logoColor=34d399" alt="Portfolio" />
   </a>
-  <a href="https://tryhackme.com/p/YOUR_THM_USERNAME" target="_blank">
+  <a href="https://tryhackme.com/p/Anuragtiwari" target="_blank">
     <img src="https://img.shields.io/badge/TryHackMe-0f132e?style=for-the-badge&logo=tryhackme&logoColor=f43f5e" alt="TryHackMe" />
   </a>
 </p>
@@ -97,17 +97,10 @@ active_orbits:
 
 <br/><br/>
 
-<!-- Custom Cosmic Orbit TryHackMe Streak Card (Auto-updated via .github/workflows/tryhackme.yml) -->
-<a href="https://tryhackme.com/p/YOUR_THM_USERNAME" target="_blank">
-  <img src="./assets/tryhackme-streak.svg" alt="TryHackMe Cyber Training Streak" width="100%" />
+<!-- Custom Cosmic Orbit TryHackMe Streak & 2026 Activity Card (Auto-updated via .github/workflows/tryhackme.yml) -->
+<a href="https://tryhackme.com/p/Anuragtiwari" target="_blank">
+  <img src="./assets/tryhackme-streak.svg" alt="TryHackMe 445-Day Streak & 2026 Activity" width="100%" />
 </a>
-
-<!-- Optional Official TryHackMe Badge (uncomment and replace YOUR_THM_USERNAME if you want the classic THM badge too)
-<br/>
-<a href="https://tryhackme.com/p/YOUR_THM_USERNAME" target="_blank">
-  <img src="https://tryhackme-badges.s3.amazonaws.com/YOUR_THM_USERNAME.png" alt="TryHackMe Badge" />
-</a>
--->
 
 </div>
 
