@@ -277,8 +277,7 @@ def render_skyline_svg(username: str, weeks: list[list[int]], year1_total: int, 
   <rect x="2" y="2" width="956" height="446" rx="16" fill="none" stroke="url(#skyBorder)" stroke-width="1.5"/>
 </svg>''')
 
-    return "
-".join(parts)
+    return "\n".join(parts)
 
 
 def main() -> None:
