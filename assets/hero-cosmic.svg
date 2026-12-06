@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="100%" height="100%">
+  <defs>
+    <radialGradient id="spaceBg" cx="72%" cy="50%" r="75%">
+      <stop offset="0%" stop-color="#1b1642"/>
+      <stop offset="55%" stop-color="#0d1024"/>
+      <stop offset="100%" stop-color="#060813"/>
+    </radialGradient>
+    <radialGradient id="nebulaGlow" cx="20%" cy="25%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="planetCore" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="50%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#312e81"/>
+    </radialGradient>
+    <linearGradient id="cosmicTitle" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="50%" stop-color="#a5b4fc"/>
+      <stop offset="100%" stop-color="#f0abfc"/>
+    </linearGradient>
+    <linearGradient id="cosmicBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.5"/>
+      <stop offset="50%" stop-color="#6366f1" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#f0abfc" stop-opacity="0.5"/>
+    </linearGradient>
+    <filter id="planetAura" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="cosmicClip">
+      <rect x="2" y="2" width="896" height="296" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    .mono { font-family: 'Fira Code', 'JetBrains Mono', monospace; }
+    @keyframes spinCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.22; }
+      50% { opacity: 1; }
+    }
+    @keyframes meteor {
+      0% { transform: translate(0px, 0px); opacity: 0; }
+      10% { opacity: 0.95; }
+      45% { transform: translate(-280px, 120px); opacity: 0; }
+      100% { transform: translate(-280px, 120px); opacity: 0; }
+    }
+    @keyframes ping {
+      0% { transform: scale(1); opacity: 0.9; }
+      80%, 100% { transform: scale(2.4); opacity: 0; }
+    }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .orbit-cw { animation: spinCW 22s linear infinite; transform-origin: 705px 150px; }
+    .orbit-ccw { animation: spinCCW 14s linear infinite; transform-origin: 705px 150px; }
+    .orbit-outer { animation: spinCW 34s linear infinite; transform-origin: 705px 150px; }
+    .s1 { animation: twinkle 3.1s ease-in-out infinite; }
+    .s2 { animation: twinkle 4.4s ease-in-out infinite 0.8s; }
+    .s3 { animation: twinkle 2.7s ease-in-out infinite 1.4s; }
+    .shooting { animation: meteor 5.5s ease-in infinite; }
+    .live-ping { animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite; transform-box: fill-box; transform-origin: center; }
+    .cur { animation: blink 1s step-end infinite; }
+  </style>
+
+  <g clip-path="url(#cosmicClip)">
+    <rect x="0" y="0" width="900" height="300" fill="url(#spaceBg)"/>
+    <rect x="0" y="0" width="900" height="300" fill="url(#nebulaGlow)"/>
+
+    <!-- Twinkling Starfield -->
+    <g fill="#e2e8f0">
+      <circle cx="64" cy="40" r="1.2" class="s1"/>
+      <circle cx="205" cy="28" r="1.6" class="s2"/>
+      <circle cx="348" cy="58" r="1.1" class="s3"/>
+      <circle cx="486" cy="36" r="1.5" class="s1"/>
+      <circle cx="135" cy="252" r="1.4" class="s2"/>
+      <circle cx="385" cy="256" r="1.2" class="s3"/>
+      <circle cx="525" cy="212" r="1.7" class="s1"/>
+      <circle cx="852" cy="48" r="1.5" class="s2"/>
+      <circle cx="842" cy="248" r="1.3" class="s3"/>
+      <circle cx="565" cy="76" r="1.2" class="s2"/>
+      <circle cx="440" cy="145" r="1.1" class="s3"/>
+    </g>
+
+    <!-- Shooting Star -->
+    <line x1="655" y1="22" x2="710" y2="-2" stroke="#a5b4fc" stroke-width="1.8" stroke-linecap="round" class="shooting"/>
+
+    <!-- Orbital System (Right Side) -->
+    <circle cx="705" cy="150" r="118" fill="none" stroke="#312e81" stroke-width="1" stroke-dasharray="2 6" opacity="0.65"/>
+    <circle cx="705" cy="150" r="90" fill="none" stroke="#4f46e5" stroke-width="1" stroke-dasharray="4 6" opacity="0.55"/>
+    <circle cx="705" cy="150" r="58" fill="none" stroke="#38bdf8" stroke-width="1" opacity="0.45"/>
+
+    <!-- Central Planet -->
+    <circle cx="705" cy="150" r="28" fill="url(#planetCore)" filter="url(#planetAura)"/>
+    <text x="705" y="154" fill="#ffffff" font-size="11.5" font-weight="700" text-anchor="middle" class="mono">AGT</text>
+
+    <!-- Outermost Orbit Nodes -->
+    <g class="orbit-outer">
+      <circle cx="587" cy="150" r="11" fill="#0b1024" stroke="#f472b6" stroke-width="1.4"/>
+      <text x="587" y="153.5" fill="#f472b6" font-size="8" font-weight="700" text-anchor="middle" class="mono">UI</text>
+
+      <circle cx="823" cy="150" r="11" fill="#0b1024" stroke="#fbbf24" stroke-width="1.4"/>
+      <text x="823" y="153.5" fill="#fbbf24" font-size="8" font-weight="700" text-anchor="middle" class="mono">OPS</text>
+    </g>
+
+    <!-- Middle Orbit Satellites -->
+    <g class="orbit-cw">
+      <circle cx="705" cy="60" r="13" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="705" y="64" fill="#38bdf8" font-size="9" font-weight="700" text-anchor="middle" class="mono">TS</text>
+
+      <circle cx="705" cy="240" r="13" fill="#0f172a" stroke="#f0abfc" stroke-width="1.5"/>
+      <text x="705" y="244" fill="#f0abfc" font-size="9" font-weight="700" text-anchor="middle" class="mono">AI</text>
+    </g>
+
+    <!-- Inner Orbit Satellites -->
+    <g class="orbit-ccw">
+      <circle cx="763" cy="150" r="12" fill="#0f172a" stroke="#a5b4fc" stroke-width="1.5"/>
+      <text x="763" y="154" fill="#a5b4fc" font-size="8.5" font-weight="700" text-anchor="middle" class="mono">PY</text>
+
+      <circle cx="647" cy="150" r="12" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+      <text x="647" y="154" fill="#34d399" font-size="8.5" font-weight="700" text-anchor="middle" class="mono">GO</text>
+    </g>
+
+    <!-- Left Telemetry Pill -->
+    <g transform="translate(46, 38)">
+      <rect x="0" y="0" width="246" height="28" rx="14" fill="#131636" stroke="#4f46e5" stroke-width="1"/>
+      <circle cx="18" cy="14" r="4" fill="#38bdf8" class="live-ping"/>
+      <circle cx="18" cy="14" r="4" fill="#38bdf8"/>
+      <text x="32" y="18" fill="#c7d2fe" font-size="11" font-weight="600" class="mono">SECTOR // ANURAGTIWARI-AGT</text>
+    </g>
+
+    <!-- Main Title -->
+    <text x="46" y="124" fill="url(#cosmicTitle)" font-size="48" font-weight="800" letter-spacing="-0.8" class="sans">
+      Anurag Tiwari
+    </text>
+
+    <!-- Subtitle -->
+    <text x="48" y="160" fill="#cbd5e1" font-size="15.5" class="mono">
+      &gt; Full-Stack Engineer • Cloud &amp; AI Systems<tspan fill="#a5b4fc" class="cur">_</tspan>
+    </text>
+
+    <!-- Orbit Badges -->
+    <g transform="translate(46, 194)">
+      <rect x="0" y="0" width="114" height="28" rx="8" fill="#0f132e" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.7"/>
+      <text x="57" y="18" fill="#38bdf8" font-size="11" font-weight="600" text-anchor="middle" class="mono">TypeScript</text>
+
+      <rect x="126" y="0" width="96" height="28" rx="8" fill="#0f132e" stroke="#a5b4fc" stroke-width="1" stroke-opacity="0.7"/>
+      <text x="174" y="18" fill="#a5b4fc" font-size="11" font-weight="600" text-anchor="middle" class="mono">Next.js</text>
+
+      <rect x="234" y="0" width="92" height="28" rx="8" fill="#0f132e" stroke="#f0abfc" stroke-width="1" stroke-opacity="0.7"/>
+      <text x="280" y="18" fill="#f0abfc" font-size="11" font-weight="600" text-anchor="middle" class="mono">Python</text>
+
+      <rect x="338" y="0" width="92" height="28" rx="8" fill="#0f132e" stroke="#34d399" stroke-width="1" stroke-opacity="0.7"/>
+      <text x="384" y="18" fill="#34d399" font-size="11" font-weight="600" text-anchor="middle" class="mono">Docker</text>
+    </g>
+
+    <!-- Bottom Telemetry -->
+    <text x="48" y="264" fill="#64748b" font-size="11.5" class="mono">
+      COORDINATES: <tspan fill="#94a3b8">India (UTC+5:30)</tspan>  •  BEACON: <tspan fill="#7dd3fc">anuragti.co.in</tspan>
+    </text>
+  </g>
+
+  <rect x="2" y="2" width="896" height="296" rx="18" fill="none" stroke="url(#cosmicBorder)" stroke-width="1.5"/>
+</svg>
