@@ -22,14 +22,16 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate TryHackMe 2-Year 3D Skyline SVG
+      - name: Generate TryHackMe 2-Year 3D Skyline SVGs
         env:
           THM_USERNAME: Anuragtiwari
-        run: python scripts/update_skyline_2yr.py
+        run: |
+          python scripts/update_skyline_2yr.py
+          python scripts/update_skyline_2yr_animated.py
 
-      - name: Commit updated 2-Year Skyline SVG
+      - name: Commit updated 2-Year Skyline SVGs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/cosmic-skyline-2yr.svg
+          git add assets/cosmic-skyline-2yr.svg assets/cosmic-skyline-2yr-animated.svg
           git diff --cached --quiet || (git commit -m "chore: update TryHackMe 2-year 3D contribution skyline" && git push)
