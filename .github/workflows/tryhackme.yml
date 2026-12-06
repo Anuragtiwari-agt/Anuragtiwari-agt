@@ -1,0 +1,33 @@
+name: Update TryHackMe Streak Card
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+jobs:
+  update-thm:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Update TryHackMe Cosmic Orbit SVG
+        env:
+          # Replace YOUR_THM_USERNAME with your TryHackMe username
+          THM_USERNAME: YOUR_THM_USERNAME
+        run: python scripts/update_thm.py
+
+      - name: Commit updated TryHackMe SVG
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/tryhackme-streak.svg
+          git diff --cached --quiet || (git commit -m "chore: update TryHackMe streak card" && git push)
