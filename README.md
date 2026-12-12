@@ -122,11 +122,6 @@ active_orbits:
 <!-- Self-Hosted 30-Day Cosmic Activity Chart (Auto-updated via .github/workflows/activity.yml) -->
 <img src="./assets/cosmic-activity-chart.svg" alt="Cosmic Orbit 30-Day Activity Chart" width="100%" />
 
-<br/><br/>
-
-<!-- Animated Contribution Grid Snake -->
-<img src="https://raw.githubusercontent.com/Anuragtiwari-agt/Anuragtiwari-agt/output/github-contribution-grid-snake-dark.svg" alt="Snake Animation" />
-
 </div>
 
 ---
