@@ -97,9 +97,9 @@ active_orbits:
 
 <br/><br/>
 
-<!-- Custom Cosmic Orbit TryHackMe Streak & 2026 Activity Card (Auto-updated via .github/workflows/tryhackme.yml) -->
+<!-- Custom Cosmic Orbit TryHackMe Streak & 2026 Activity Card (Auto-updated every 3 days via .github/workflows/tryhackme.yml) -->
 <a href="https://tryhackme.com/p/Anuragtiwari" target="_blank">
-  <img src="./assets/tryhackme-streak.svg" alt="TryHackMe 445-Day Streak & 2026 Activity" width="100%" />
+  <img src="./assets/tryhackme-streak.svg" alt="TryHackMe Streak & 2026 Activity" width="100%" />
 </a>
 
 </div>
