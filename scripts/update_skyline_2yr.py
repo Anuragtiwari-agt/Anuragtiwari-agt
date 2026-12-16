@@ -6,6 +6,7 @@ import html
 import json
 import math
 import os
+import time
 import urllib.error
 import urllib.request
 
@@ -13,15 +14,27 @@ import urllib.request
 def fetch_thm_year(username: str, year: int) -> dict[str, int]:
     """Fetch daily TryHackMe event counts for a calendar year."""
     url = f"https://tryhackme.com/api/v2/public-profile/yearly-activity?username={username}&year={year}"
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": "Mozilla/5.0 (compatible; CosmicSkylineBot/1.0)",
-            "Accept": "application/json",
-        },
-    )
-    with urllib.request.urlopen(req, timeout=15) as resp:
-        payload = json.loads(resp.read().decode("utf-8"))
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+        ),
+        "Accept": "application/json, text/plain, */*",
+        "Referer": f"https://tryhackme.com/p/{username}",
+        "Origin": "https://tryhackme.com",
+    }
+    payload = None
+    for attempt in range(3):
+        req = urllib.request.Request(url, headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                payload = json.loads(resp.read().decode("utf-8"))
+            break
+        except urllib.error.HTTPError as exc:
+            if exc.code == 429 and attempt < 2:
+                time.sleep(2.5 * (attempt + 1))
+                continue
+            raise
 
     data = payload.get("data", payload)
     result: dict[str, int] = {}
@@ -41,22 +54,28 @@ def load_2yr_daily_map(username: str, data_path: str) -> dict[str, int]:
         with open(data_path, "r", encoding="utf-8") as f:
             daily = {k: int(v) for k, v in json.load(f).items()}
 
-    for yr in (2025, 2026):
+    updated = False
+    for idx, yr in enumerate((2025, 2026)):
+        if idx > 0:
+            time.sleep(1.5)
         try:
             fetched = fetch_thm_year(username, yr)
             if fetched:
                 daily.update(fetched)
+                updated = True
         except (urllib.error.URLError, TimeoutError, ValueError, KeyError) as exc:
             print(f"Info: using cached {yr} TryHackMe snapshot ({exc}).")
+    if updated and data_path:
+        with open(data_path, "w", encoding="utf-8") as f:
+            json.dump(dict(sorted(daily.items())), f, separators=(",", ":"))
     return daily
 
 
 def build_weeks_from_daily(daily: dict[str, int]) -> tuple[list[list[int]], int]:
-    """Arrange 104 weeks (728 days) ending on the latest recorded 2026 Saturday."""
-    end_date = datetime.date(2026, 12, 5)  # Saturday
+    """Arrange 104 weeks (728 days) ending on the latest recorded Saturday."""
+    end_date = datetime.date(2026, 12, 19)  # Saturday
     if daily:
         latest = max(datetime.date.fromisoformat(d) for d in daily)
-        # Advance to Saturday of latest week
         days_to_sat = (5 - latest.weekday()) % 7
         end_date = latest + datetime.timedelta(days=days_to_sat)
 
@@ -161,9 +180,11 @@ def render_skyline_svg(username: str, daily: dict[str, int]) -> str:
     ]
 
     u = html.escape(username)
+    y1_sum = sum(v for k, v in daily.items() if k.startswith("2025-"))
+    y2_sum = sum(v for k, v in daily.items() if k.startswith("2026-"))
     parts.append(f'''
     <text x="34" y="38" fill="#f43f5e" font-size="12" font-weight="700" letter-spacing="1.8" class="mono">TRYHACKME 3D SKYLINE // 2025–2026 ACTIVITY (104 WEEKS)</text>
-    <text x="34" y="57" fill="#94a3b8" font-size="11" class="mono">tryhackme.com/p/<tspan fill="#7dd3fc">{u}</tspan>  •  445-DAY STREAK  •  TOP 1%</text>
+    <text x="34" y="57" fill="#94a3b8" font-size="11" class="mono">tryhackme.com/p/<tspan fill="#7dd3fc">{u}</tspan>  •  456-DAY STREAK  •  TOP 1%</text>
 
     <text x="926" y="42" fill="#f8fafc" font-size="26" font-weight="800" text-anchor="end" class="sans">{total_2yr:,}</text>
     <text x="926" y="59" fill="#94a3b8" font-size="10.5" text-anchor="end" class="mono">2025–2026 EVENTS  •  <tspan fill="#34d399">{active_days} ACTIVE DAYS</tspan>  •  PEAK <tspan fill="#00f5d4">{peak_day}/DAY</tspan></text>
@@ -187,8 +208,8 @@ def render_skyline_svg(username: str, daily: dict[str, int]) -> str:
 
     y1_lbl = (ox + 26 * ux + 7.2 * vx, oy + 26 * uy + 7.2 * vy + 22)
     y2_lbl = (ox + 80 * ux + 7.2 * vx, oy + 80 * uy + 7.2 * vy + 22)
-    parts.append(f'    <text x="{y1_lbl[0]:.1f}" y="{y1_lbl[1]:.1f}" fill="#7dd3fc" font-size="11" font-weight="700" text-anchor="middle" class="mono">◀ 2025 (5,218 EVENTS)</text>')
-    parts.append(f'    <text x="{y2_lbl[0]:.1f}" y="{y2_lbl[1]:.1f}" fill="#f0abfc" font-size="11" font-weight="700" text-anchor="middle" class="mono">2026 (1,748 EVENTS) ▶</text>')
+    parts.append(f'    <text x="{y1_lbl[0]:.1f}" y="{y1_lbl[1]:.1f}" fill="#7dd3fc" font-size="11" font-weight="700" text-anchor="middle" class="mono">◀ 2025 ({y1_sum:,} EVENTS)</text>')
+    parts.append(f'    <text x="{y2_lbl[0]:.1f}" y="{y2_lbl[1]:.1f}" fill="#f0abfc" font-size="11" font-weight="700" text-anchor="middle" class="mono">2026 ({y2_sum:,} EVENTS) ▶</text>')
 
     beacons = []
     for w in range(104):
