@@ -184,7 +184,7 @@ def render_skyline_svg(username: str, daily: dict[str, int]) -> str:
     y2_sum = sum(v for k, v in daily.items() if k.startswith("2026-"))
     parts.append(f'''
     <text x="34" y="38" fill="#f43f5e" font-size="12" font-weight="700" letter-spacing="1.8" class="mono">TRYHACKME 3D SKYLINE // 2025–2026 ACTIVITY (104 WEEKS)</text>
-    <text x="34" y="57" fill="#94a3b8" font-size="11" class="mono">tryhackme.com/p/<tspan fill="#7dd3fc">{u}</tspan>  •  456-DAY STREAK  •  TOP 1%</text>
+    <text x="34" y="57" fill="#94a3b8" font-size="11" class="mono">tryhackme.com/p/<tspan fill="#7dd3fc">{u}</tspan>  •  464-DAY STREAK  •  TOP 1%</text>
 
     <text x="926" y="42" fill="#f8fafc" font-size="26" font-weight="800" text-anchor="end" class="sans">{total_2yr:,}</text>
     <text x="926" y="59" fill="#94a3b8" font-size="10.5" text-anchor="end" class="mono">2025–2026 EVENTS  •  <tspan fill="#34d399">{active_days} ACTIVE DAYS</tspan>  •  PEAK <tspan fill="#00f5d4">{peak_day}/DAY</tspan></text>
