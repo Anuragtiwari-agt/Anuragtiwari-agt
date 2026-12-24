@@ -21,7 +21,7 @@ DEFAULT_2026_MONTHS = [
     ("Sep", 144),
     ("Oct", 112),
     ("Nov", 114),
-    ("Dec", 66),
+    ("Dec", 90),
 ]
 
 MONTH_ABBR = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -239,18 +239,18 @@ def main() -> None:
     parser.add_argument("--out", default=os.path.join(os.path.dirname(__file__), "..", "assets", "tryhackme-streak.svg"))
     args = parser.parse_args()
 
-    streak = "456"
+    streak = "464"
     rank_pct = "Top 1%"
-    global_rank = "10,952"
+    global_rank = "11,078"
     score = "69"
-    events_2026 = "1,799"
-    active_days = "346"
+    events_2026 = "1,823"
+    active_days = "354"
     rooms_total = "295"
-    points = "35,440"
+    points = "35,504"
     level = "14"
     badges = "28"
-    questions_2026 = "1,585"
-    rooms_2026 = "191"
+    questions_2026 = "1,604"
+    rooms_2026 = "196"
     machines_2026 = "23"
     months = list(DEFAULT_2026_MONTHS)
 
