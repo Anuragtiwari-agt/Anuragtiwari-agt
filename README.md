@@ -45,16 +45,16 @@
 
 <div align="center">
   <a href="https://tryhackme.com/p/Anuragtiwari" target="_blank">
-    <img src="./assets/crimson-skyline-2yr.svg" alt="TryHackMe 2025-2026 3D Isometric Building View" width="100%" />
+    <img src="./assets/crimson-tryhackme.svg" alt="TryHackMe 464-Day Streak & 2026 Activity" width="100%" />
   </a>
-
-  <sub>Interactive 3D hover explorer available in <a href="./interactive-skyline-3d.html"><code>interactive-skyline-3d.html</code></a></sub>
 
   <br/><br/>
 
   <a href="https://tryhackme.com/p/Anuragtiwari" target="_blank">
-    <img src="./assets/crimson-tryhackme.svg" alt="TryHackMe 464-Day Streak & 2026 Activity" width="100%" />
+    <img src="./assets/crimson-skyline-2yr.svg" alt="TryHackMe 2025-2026 3D Isometric Building View" width="100%" />
   </a>
+
+  <sub>Interactive 3D hover explorer available in <a href="./interactive-skyline-3d.html"><code>interactive-skyline-3d.html</code></a></sub>
 </div>
 
 <br/>
