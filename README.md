@@ -102,9 +102,19 @@
 </table>
 </details>
 
+---
+
+### `GITHUB` · CONTRIBUTION GRAPH &amp; 30-DAY TELEMETRY
+
+<div align="center">
+  <a href="https://github.com/Anuragtiwari-agt" target="_blank">
+    <img src="./assets/crimson-github-contributions.svg" alt="GitHub 53-Week Contribution Graph & 30-Day Activity" width="100%" />
+  </a>
+</div>
+
 <br/>
 
-<!-- ==================== CONTACT FOOTER ==================== -->
+<!-- ==================== CONTACT FOOTER (SPYDER EDITION) ==================== -->
 <div align="center">
-  <img src="./assets/crimson-footer.svg" alt="Let's Work Together Footer" width="100%" />
+  <img src="./assets/crimson-footer.svg" alt="Let's Work Together — Spyder Footer" width="100%" />
 </div>
