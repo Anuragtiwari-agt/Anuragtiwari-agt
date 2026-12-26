@@ -108,7 +108,7 @@
 
 <div align="center">
   <a href="https://github.com/Anuragtiwari-agt" target="_blank">
-    <img src="./assets/crimson-github-contributions.svg" alt="GitHub 53-Week Contribution Graph & 30-Day Activity" width="100%" />
+    <img src="./assets/crimson-github-contributions.svg" alt="GitHub 30-Day Contribution Graph & Activity Telemetry" width="100%" />
   </a>
 </div>
 
