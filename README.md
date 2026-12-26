@@ -1,33 +1,26 @@
 <div align="center">
 
-<!-- ==================== COSMIC ORBIT ANIMATED HERO ==================== -->
-<img src="./assets/hero-cosmic.svg" alt="Anurag Tiwari Cosmic Orbit Banner" width="100%" />
+<!-- ==================== CHAPTER I · HERO (PORTFOLIO CRIMSON-NOIR EDITION) ==================== -->
+<img src="./assets/hero-crimson-noir.svg" alt="Anurag Tiwari — Crimson Noir Portfolio Header" width="100%" />
 
 <br/>
 
-<!-- ==================== ANIMATED TYPING BEACON ==================== -->
-<a href="https://github.com/Anuragtiwari-agt">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1100&color=A5B4FC&center=true&vCenter=true&width=640&lines=%E2%9C%A8+Exploring+Full-Stack+Engineering+%26+Cybersecurity;%F0%9F%9B%B0%EF%B8%8F+Shipping+Scalable+Web+%26+Cloud+Systems;%F0%9F%8C%8C+Crafting+Clean%2C+Resilient+Software" alt="Typing SVG" />
-</a>
-
-<br/>
-
-<!-- ==================== CONNECT BADGES ==================== -->
+<!-- ==================== NAVIGATION / CONTACT BADGES ==================== -->
 <p align="center">
+  <a href="https://www.anuragti.co.in" target="_blank">
+    <img src="https://img.shields.io/badge/Portfolio-e50914?style=for-the-badge&logo=vercel&logoColor=ffffff" alt="Portfolio" />
+  </a>
+  <a href="https://www.anuragti.co.in/resume.pdf" target="_blank">
+    <img src="https://img.shields.io/badge/Résumé_PDF-0b0b0b?style=for-the-badge&logo=readthedocs&logoColor=e50914" alt="Resume" />
+  </a>
   <a href="https://www.linkedin.com/in/anurag-tiwari-99064324b" target="_blank">
-    <img src="https://img.shields.io/badge/LinkedIn-0f132e?style=for-the-badge&logo=linkedin&logoColor=7dd3fc" alt="LinkedIn" />
-  </a>
-  <a href="https://anuragti.co.in" target="_blank">
-    <img src="https://img.shields.io/badge/Website-0f132e?style=for-the-badge&logo=googlechrome&logoColor=a5b4fc" alt="Website" />
-  </a>
-  <a href="mailto:tiwarianurag48048@gmail.com">
-    <img src="https://img.shields.io/badge/Email-0f132e?style=for-the-badge&logo=gmail&logoColor=f0abfc" alt="Email" />
-  </a>
-  <a href="https://github.com/Anuragtiwari-agt/Portfolio" target="_blank">
-    <img src="https://img.shields.io/badge/Portfolio-0f132e?style=for-the-badge&logo=github&logoColor=34d399" alt="Portfolio" />
+    <img src="https://img.shields.io/badge/LinkedIn-0b0b0b?style=for-the-badge&logo=linkedin&logoColor=ffffff" alt="LinkedIn" />
   </a>
   <a href="https://tryhackme.com/p/Anuragtiwari" target="_blank">
-    <img src="https://img.shields.io/badge/TryHackMe-0f132e?style=for-the-badge&logo=tryhackme&logoColor=f43f5e" alt="TryHackMe" />
+    <img src="https://img.shields.io/badge/TryHackMe_Top_1%25-0b0b0b?style=for-the-badge&logo=tryhackme&logoColor=e50914" alt="TryHackMe" />
+  </a>
+  <a href="mailto:tiwarianurag48048@gmail.com">
+    <img src="https://img.shields.io/badge/Email-0b0b0b?style=for-the-badge&logo=gmail&logoColor=ffb3b7" alt="Email" />
   </a>
 </p>
 
@@ -35,52 +28,33 @@
 
 ---
 
-<!-- ==================== CONSTELLATION PIPELINE ==================== -->
-<div align="center">
-  <img src="./assets/cosmic-constellation.svg" alt="Constellation Architecture" width="100%" />
-</div>
+### `CHAPTER II` · THE ENGINEER BEHIND THE WORK
 
-<br/>
+> *I build secure software and defend it.*
+
+My work spans **OutSystems** enterprise applications, **REST APIs**, and **Secure SDLC**, alongside **SOC operations**, **incident response**, and **penetration testing**. I hold an **MCA from BIT Mesra**, rank in the **Top 1% on TryHackMe**, and hold certifications in **Application Security (CAP)** and **Network Security (CNSP)**.
 
 <table>
 <tr>
 <td width="52%" valign="top">
 
-### 🛰️ Mission Log
-
-```yaml
-commander: Anurag Tiwari
-callsign: "@Anuragtiwari-agt"
-base: India (UTC+5:30)
-beacon: https://anuragti.co.in
-
-active_orbits:
-  - Interactive Web & Spatial Interfaces
-  - Distributed Backends & Real-Time APIs
-  - Cybersecurity Labs (TryHackMe) & Cloud Automation
-```
-
-### 🌌 Featured Star Systems
-
-| Repository | Description | Stack |
-| :--- | :--- | :--- |
-| **[Portfolio](https://github.com/Anuragtiwari-agt/Portfolio)** | Interactive cinematic developer portfolio | `TypeScript` |
-| **[Anuragtiwari-agt](https://github.com/Anuragtiwari-agt/Anuragtiwari-agt)** | Cosmic SVG profile &amp; automated CI | `SVG` · `Actions` |
+#### 💼 Experience
+- **Software Engineer Trainee** · *Adrosonic, Pune* (`Jun 2026 – Present`)
+  Enterprise OutSystems apps, Secure SDLC, REST APIs, auth &amp; vulnerability remediation.
+- **Software Engineer Intern** · *Adrosonic, Pune* (`Dec 2025 – Jun 2026`)
+  Responsive enterprise apps, workflows, API integrations &amp; security log root-cause analysis.
+- **Cyber Security Intern** · *NullClass, Remote* (`Jun – Aug 2025`)
+  CIS-CAT assessments, pentesting (`Nmap`, `Burp Suite`, `Wireshark`, `Scapy`) &amp; malware triage.
 
 </td>
 <td width="48%" valign="top">
 
-### 🪐 Constellation Stack
-
-<div align="center">
-  <img src="https://skillicons.dev/icons?i=ts,js,python,go,cpp,react,nextjs,tailwind,redux,nodejs,express,fastapi,postgres,mongodb,redis,firebase,docker,linux,git,postman&perline=5&theme=dark" alt="Tech Stack" />
-</div>
-
-<br/>
-
-<div align="center">
-  <kbd>TypeScript</kbd> <kbd>React</kbd> <kbd>Next.js</kbd> <kbd>Node.js</kbd> <kbd>Python</kbd> <kbd>FastAPI</kbd> <kbd>Go</kbd> <kbd>Docker</kbd>
-</div>
+#### 🎓 Education &amp; Credentials
+- **MCA** · *BIT Mesra, Ranchi* (`2024 – 2026` · `CGPA 7.495`)
+- **BCA** · *BIT Mesra, Ranchi* (`2021 – 2024` · `CGPA 8.63`)
+- **CAP** — Certified AppSec Practitioner
+- **CNSP** — Certified Network Security Practitioner
+- **TryHackMe** — Top 1% Global (`464-Day Streak`)
 
 </td>
 </tr>
@@ -88,96 +62,88 @@ active_orbits:
 
 ---
 
-### 🔥 Orbital Streaks (GitHub &amp; TryHackMe)
-
+<!-- ==================== CHAPTER III · TECHNICAL ARSENAL ==================== -->
 <div align="center">
-
-<!-- GitHub Streak -->
-<img src="https://github-readme-streak-stats.herokuapp.com/?user=Anuragtiwari-agt&theme=tokyonight&hide_border=true" height="175" alt="GitHub Streak" />
-
-<br/><br/>
-
-<!-- Custom Cosmic Orbit TryHackMe Streak & 2026 Activity Card (Auto-updated every 3 days via .github/workflows/tryhackme.yml) -->
-<a href="https://tryhackme.com/p/Anuragtiwari" target="_blank">
-  <img src="./assets/tryhackme-streak.svg" alt="TryHackMe Streak & 2026 Activity" width="100%" />
-</a>
-
-<br/><br/>
-
-#### 🏅 Earned TryHackMe Badges (28)
-
-<table>
-  <tr>
-    <td align="center" width="118"><img src="https://assets.tryhackme.com/img/badges/streak365.png" width="48" alt="365 Day Streak" title="Hacking for 365 days in a row" /><br/><sub><b>365 Day Streak</b></sub></td>
-    <td align="center" width="118"><img src="https://assets.tryhackme.com/img/badges/streak180.png" width="48" alt="180 Day Streak" title="Hacking for 180 days in a row" /><br/><sub><b>180 Day Streak</b></sub></td>
-    <td align="center" width="118"><img src="https://assets.tryhackme.com/img/badges/streak90.png" width="48" alt="90 Day Streak" title="Hacking for 90 days in a row" /><br/><sub><b>90 Day Streak</b></sub></td>
-    <td align="center" width="118"><img src="https://assets.tryhackme.com/img/badges/streak30.png" width="48" alt="30 Day Streak" title="Hacking for 30 days solid" /><br/><sub><b>30 Day Streak</b></sub></td>
-    <td align="center" width="118"><img src="https://assets.tryhackme.com/img/badges/streak7.png" width="48" alt="7 Day Streak" title="Achieving a 7 day hacking streak" /><br/><sub><b>7 Day Streak</b></sub></td>
-    <td align="center" width="118"><img src="https://assets.tryhackme.com/img/badges/streak3.png" width="48" alt="3 Day Streak" title="Achieving a 3 day hacking streak" /><br/><sub><b>3 Day Streak</b></sub></td>
-    <td align="center" width="118"><img src="https://assets.tryhackme.com/img/badges/league-saphire.png" width="48" alt="Sapphire League" title="Sapphire League 1st place" /><br/><sub><b>Sapphire League</b></sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="https://assets.tryhackme.com/img/badges/league-bronze.png" width="48" alt="Bronze League" title="Bronze League 1st place" /><br/><sub><b>Bronze League</b></sub></td>
-    <td align="center"><img src="https://assets.tryhackme.com/img/badges/soc-level-up.png" width="48" alt="SOC Level-Up" title="Begin your journey as a SOC L2 analyst" /><br/><sub><b>SOC Level-Up</b></sub></td>
-    <td align="center"><img src="https://assets.tryhackme.com/img/badges/owasptop10.png" width="48" alt="OWASP Top 10" title="Understanding every OWASP vulnerability" /><br/><sub><b>OWASP Top 10</b></sub></td>
-    <td align="center"><img src="https://assets.tryhackme.com/img/badges/injection.png" width="48" alt="SQL Slayer" title="Conquered Advanced SQL Injection" /><br/><sub><b>SQL Slayer</b></sub></td>
-    <td align="center"><img src="https://assets.tryhackme.com/img/badges/linuxprivesc.png" width="48" alt="Linux PrivEsc" title="Mastering Linux Privilege Escalation" /><br/><sub><b>Linux PrivEsc</b></sub></td>
-    <td align="center"><img src="https://assets.tryhackme.com/img/badges/windowsprivesc.png" width="48" alt="Windows Priv Esc" title="Mastering Windows Privilege Escalation" /><br/><sub><b>Windows Priv Esc</b></sub></td>
-    <td align="center"><img src="https://assets.tryhackme.com/img/badges/iacsecurity.png" width="48" alt="Terminated!" title="Intro to IaC cleared! The resistance is saved!" /><br/><sub><b>Terminated!</b></sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="https://assets.tryhackme.com/img/badges/blue.png" width="48" alt="Blue" title="Hacking into Windows via EternalBlue" /><br/><sub><b>Blue</b></sub></td>
-    <td align="center"><img src="https://assets.tryhackme.com/img/badges/ice.png" width="48" alt="Ice" title="Exploiting Windows via a media server" /><br/><sub><b>Ice</b></sub></td>
-    <td align="center"><img src="https://assets.tryhackme.com/img/badges/mrrobot.png" width="48" alt="Mr. Robot" title="Completing the Mr. Robot room" /><br/><sub><b>Mr. Robot</b></sub></td>
-    <td align="center"><img src="https://assets.tryhackme.com/img/badges/ohsint.png" width="48" alt="OhSINT" title="Completing the OhSINT room" /><br/><sub><b>OhSINT</b></sub></td>
-    <td align="center"><img src="https://assets.tryhackme.com/img/badges/adventofcyber5.png" width="48" alt="Advent of Cyber 2023" title="Completed the Advent of Cyber 2023!" /><br/><sub><b>Advent of Cyber 2023</b></sub></td>
-    <td align="center"><img src="https://assets.tryhackme.com/img/badges/aoc5sidequest2.png" width="48" alt="SNOW/OFF" title="Completed all Advent of Cyber 2023 Side Quest Challenges!" /><br/><sub><b>SNOW/OFF</b></sub></td>
-    <td align="center"><img src="https://assets.tryhackme.com/img/badges/introtodevsecops.png" width="48" alt="The Course Awakens" title="Finishing the first room in the DevSecOps path!" /><br/><sub><b>The Course Awakens</b></sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="https://assets.tryhackme.com/img/badges/introtosecurityengineering.svg" width="48" alt="Introduction to Security Engineering" title="Completed the Security Engineer Intro room!" /><br/><sub><b>Intro to Sec Eng</b></sub></td>
-    <td align="center"><img src="https://assets.tryhackme.com/img/badges/introtooffensivesecurity.png" width="48" alt="Pentesting Principles" title="Completing the 'Introduction to Pentesting' module" /><br/><sub><b>Pentesting Principles</b></sub></td>
-    <td align="center"><img src="https://assets.tryhackme.com/img/badges/howthewebworks.png" width="48" alt="World Wide Web" title="Completing the 'How The Web Works' module" /><br/><sub><b>World Wide Web</b></sub></td>
-    <td align="center"><img src="https://assets.tryhackme.com/img/badges/webbed.png" width="48" alt="Webbed" title="Understands how the world wide web works" /><br/><sub><b>Webbed</b></sub></td>
-    <td align="center"><img src="https://assets.tryhackme.com/img/badges/linux.png" width="48" alt="cat linux.txt" title="Being competent in Linux" /><br/><sub><b>cat linux.txt</b></sub></td>
-    <td align="center"><img src="https://assets.tryhackme.com/img/badges/securityawareness.png" width="48" alt="Security Awareness" title="Completing the cyber security awareness module" /><br/><sub><b>Security Awareness</b></sub></td>
-    <td align="center"><img src="https://assets.tryhackme.com/img/badges/careerready.png" width="48" alt="Cyber Ready" title="Understanding impact of training on teams" /><br/><sub><b>Cyber Ready</b></sub></td>
-  </tr>
-</table>
-
-</div>
-
----
-
-### 🏙️ TryHackMe 2-Year 3D Contribution Skyline &amp; Activity Chart
-
-<div align="center">
-
-<!-- Self-Hosted Animated 2-Year (2025-2026) TryHackMe 3D Isometric Building Chart (Auto-updated via .github/workflows/skyline-2yr.yml) -->
-<a href="https://tryhackme.com/p/Anuragtiwari" target="_blank">
-  <img src="./assets/cosmic-skyline-2yr-animated.svg" alt="TryHackMe 2025-2026 Animated 3D Isometric Building Chart" width="100%" />
-</a>
-
-<sub>Interactive 3D hover source included in <a href="./interactive-skyline-3d.html"><code>interactive-skyline-3d.html</code></a></sub>
-
-<br/><br/>
-
-<!-- Self-Hosted 30-Day Cosmic Activity Chart (Auto-updated via .github/workflows/activity.yml) -->
-<img src="./assets/cosmic-activity-chart.svg" alt="Cosmic Orbit 30-Day Activity Chart" width="100%" />
-
-</div>
-
----
-
-### 💫 Signal Transmission
-
-<div align="center">
-  <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight" alt="Daily Dev Quote" />
+  <img src="./assets/skills-dials.svg" alt="Technical Arsenal" width="100%" />
 </div>
 
 <br/>
 
-<!-- ==================== COSMIC HORIZON FOOTER ==================== -->
 <div align="center">
-  <img src="./assets/cosmic-footer.svg" alt="Cosmic Horizon Footer" width="100%" />
+  <kbd>Python</kbd> <kbd>SQL</kbd> <kbd>C# / .NET 10</kbd> <kbd>Kotlin</kbd> <kbd>TypeScript</kbd> <kbd>OutSystems</kbd> <kbd>Splunk</kbd> <kbd>QRadar</kbd> <kbd>Burp Suite</kbd> <kbd>Nmap</kbd> <kbd>Wireshark</kbd> <kbd>Docker</kbd> <kbd>Linux</kbd> <kbd>GCP</kbd>
+</div>
+
+---
+
+### `CHAPTER IV` · SELECTED PROJECTS
+
+| Project | Domain | Summary | Tech |
+| :--- | :--- | :--- | :--- |
+| **[NEXUS Remote](https://github.com/Anuragtiwari-agt/Nexus)** | Desktop &amp; Mobile | Zero-trust Windows host agent &amp; Android companion over LAN with TLS 1.3 cert pinning &amp; DPAPI | `Kotlin` · `Python` · `TLS 1.3` |
+| **[CueDesk](https://github.com/Anuragtiwari-agt/CueDesk)** | Windows Desktop | Local-first .NET 10 WPF teleprompter with `WDA_EXCLUDEFROMCAPTURE` Private Screen Mode | `C#` · `.NET 10` · `WPF` |
+| **[SnapMagic](https://github.com/Anuragtiwari-agt/SnapMagic)** | Chrome Extension | One-click camera freeze / Stepped Away screen for Meet &amp; Teams via local `canvas.captureStream` | `JS` · `MV3` · `WebRTC` |
+| **[Hand Gesture Control](https://github.com/Anuragtiwari-agt/Hand-Gesture-Control-Based-System)** | Computer Vision | Real-time 21-landmark hand tracking translating 0–5 finger gestures to OS automation | `Python` · `OpenCV` · `MediaPipe` |
+| **[Crime Pattern DBSCAN](https://github.com/Anuragtiwari-agt/Crime-Pattern-Analysis-DBSCAN)** | Data Mining | Unsupervised geospatial hotspot &amp; outlier clustering on London Police crime records | `Python` · `scikit-learn` |
+| **[Eco-Hiding Watermarker](https://github.com/Anuragtiwari-agt/eco_hiding_web)** | Steganography | Flask LSB image/text watermarking app computing real-time MSE, PSNR &amp; SSIM metrics | `Python` · `Flask` · `OpenCV` |
+
+---
+
+### `CHAPTER V` · TRYHACKME &amp; EARNED BADGES
+
+<div align="center">
+  <a href="https://tryhackme.com/p/Anuragtiwari" target="_blank">
+    <img src="./assets/crimson-tryhackme.svg" alt="TryHackMe 464-Day Streak & 2026 Activity" width="100%" />
+  </a>
+</div>
+
+<br/>
+
+<details open>
+<summary><b>🏅 Earned TryHackMe Badges (28)</b></summary>
+<br/>
+<table>
+  <tr>
+    <td align="center" width="118"><img src="https://assets.tryhackme.com/img/badges/streak365.png" width="46" alt="365 Day Streak" title="Hacking for 365 days in a row" /><br/><sub><b>365 Day Streak</b></sub></td>
+    <td align="center" width="118"><img src="https://assets.tryhackme.com/img/badges/streak180.png" width="46" alt="180 Day Streak" title="Hacking for 180 days in a row" /><br/><sub><b>180 Day Streak</b></sub></td>
+    <td align="center" width="118"><img src="https://assets.tryhackme.com/img/badges/streak90.png" width="46" alt="90 Day Streak" title="Hacking for 90 days in a row" /><br/><sub><b>90 Day Streak</b></sub></td>
+    <td align="center" width="118"><img src="https://assets.tryhackme.com/img/badges/streak30.png" width="46" alt="30 Day Streak" title="Hacking for 30 days solid" /><br/><sub><b>30 Day Streak</b></sub></td>
+    <td align="center" width="118"><img src="https://assets.tryhackme.com/img/badges/streak7.png" width="46" alt="7 Day Streak" title="Achieving a 7 day hacking streak" /><br/><sub><b>7 Day Streak</b></sub></td>
+    <td align="center" width="118"><img src="https://assets.tryhackme.com/img/badges/streak3.png" width="46" alt="3 Day Streak" title="Achieving a 3 day hacking streak" /><br/><sub><b>3 Day Streak</b></sub></td>
+    <td align="center" width="118"><img src="https://assets.tryhackme.com/img/badges/league-saphire.png" width="46" alt="Sapphire League" title="Sapphire League 1st place" /><br/><sub><b>Sapphire League</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="https://assets.tryhackme.com/img/badges/league-bronze.png" width="46" alt="Bronze League" title="Bronze League 1st place" /><br/><sub><b>Bronze League</b></sub></td>
+    <td align="center"><img src="https://assets.tryhackme.com/img/badges/soc-level-up.png" width="46" alt="SOC Level-Up" title="Begin your journey as a SOC L2 analyst" /><br/><sub><b>SOC Level-Up</b></sub></td>
+    <td align="center"><img src="https://assets.tryhackme.com/img/badges/owasptop10.png" width="46" alt="OWASP Top 10" title="Understanding every OWASP vulnerability" /><br/><sub><b>OWASP Top 10</b></sub></td>
+    <td align="center"><img src="https://assets.tryhackme.com/img/badges/injection.png" width="46" alt="SQL Slayer" title="Conquered Advanced SQL Injection" /><br/><sub><b>SQL Slayer</b></sub></td>
+    <td align="center"><img src="https://assets.tryhackme.com/img/badges/linuxprivesc.png" width="46" alt="Linux PrivEsc" title="Mastering Linux Privilege Escalation" /><br/><sub><b>Linux PrivEsc</b></sub></td>
+    <td align="center"><img src="https://assets.tryhackme.com/img/badges/windowsprivesc.png" width="46" alt="Windows Priv Esc" title="Mastering Windows Privilege Escalation" /><br/><sub><b>Windows Priv Esc</b></sub></td>
+    <td align="center"><img src="https://assets.tryhackme.com/img/badges/iacsecurity.png" width="46" alt="Terminated!" title="Intro to IaC cleared! The resistance is saved!" /><br/><sub><b>Terminated!</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="https://assets.tryhackme.com/img/badges/blue.png" width="46" alt="Blue" title="Hacking into Windows via EternalBlue" /><br/><sub><b>Blue</b></sub></td>
+    <td align="center"><img src="https://assets.tryhackme.com/img/badges/ice.png" width="46" alt="Ice" title="Exploiting Windows via a media server" /><br/><sub><b>Ice</b></sub></td>
+    <td align="center"><img src="https://assets.tryhackme.com/img/badges/mrrobot.png" width="46" alt="Mr. Robot" title="Completing the Mr. Robot room" /><br/><sub><b>Mr. Robot</b></sub></td>
+    <td align="center"><img src="https://assets.tryhackme.com/img/badges/ohsint.png" width="46" alt="OhSINT" title="Completing the OhSINT room" /><br/><sub><b>OhSINT</b></sub></td>
+    <td align="center"><img src="https://assets.tryhackme.com/img/badges/adventofcyber5.png" width="46" alt="Advent of Cyber 2023" title="Completed the Advent of Cyber 2023!" /><br/><sub><b>Advent of Cyber 2023</b></sub></td>
+    <td align="center"><img src="https://assets.tryhackme.com/img/badges/aoc5sidequest2.png" width="46" alt="SNOW/OFF" title="Completed all Advent of Cyber 2023 Side Quest Challenges!" /><br/><sub><b>SNOW/OFF</b></sub></td>
+    <td align="center"><img src="https://assets.tryhackme.com/img/badges/introtodevsecops.png" width="46" alt="The Course Awakens" title="Finishing the first room in the DevSecOps path!" /><br/><sub><b>The Course Awakens</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="https://assets.tryhackme.com/img/badges/introtosecurityengineering.svg" width="46" alt="Introduction to Security Engineering" title="Completed the Security Engineer Intro room!" /><br/><sub><b>Intro to Sec Eng</b></sub></td>
+    <td align="center"><img src="https://assets.tryhackme.com/img/badges/introtooffensivesecurity.png" width="46" alt="Pentesting Principles" title="Completing the 'Introduction to Pentesting' module" /><br/><sub><b>Pentesting Principles</b></sub></td>
+    <td align="center"><img src="https://assets.tryhackme.com/img/badges/howthewebworks.png" width="46" alt="World Wide Web" title="Completing the 'How The Web Works' module" /><br/><sub><b>World Wide Web</b></sub></td>
+    <td align="center"><img src="https://assets.tryhackme.com/img/badges/webbed.png" width="46" alt="Webbed" title="Understands how the world wide web works" /><br/><sub><b>Webbed</b></sub></td>
+    <td align="center"><img src="https://assets.tryhackme.com/img/badges/linux.png" width="46" alt="cat linux.txt" title="Being competent in Linux" /><br/><sub><b>cat linux.txt</b></sub></td>
+    <td align="center"><img src="https://assets.tryhackme.com/img/badges/securityawareness.png" width="46" alt="Security Awareness" title="Completing the cyber security awareness module" /><br/><sub><b>Security Awareness</b></sub></td>
+    <td align="center"><img src="https://assets.tryhackme.com/img/badges/careerready.png" width="46" alt="Cyber Ready" title="Understanding impact of training on teams" /><br/><sub><b>Cyber Ready</b></sub></td>
+  </tr>
+</table>
+</details>
+
+<br/>
+
+<!-- ==================== CHAPTER VIII · CONTACT FOOTER ==================== -->
+<div align="center">
+  <img src="./assets/crimson-footer.svg" alt="Let's Work Together Footer" width="100%" />
 </div>
