@@ -28,41 +28,7 @@
 
 ---
 
-### `CHAPTER II` · THE ENGINEER BEHIND THE WORK
-
-> *I build secure software and defend it.*
-
-My work spans **OutSystems** enterprise applications, **REST APIs**, and **Secure SDLC**, alongside **SOC operations**, **incident response**, and **penetration testing**. I hold an **MCA from BIT Mesra**, rank in the **Top 1% on TryHackMe**, and hold certifications in **Application Security (CAP)** and **Network Security (CNSP)**.
-
-<table>
-<tr>
-<td width="52%" valign="top">
-
-#### 💼 Experience
-- **Software Engineer Trainee** · *Adrosonic, Pune* (`Jun 2026 – Present`)
-  Enterprise OutSystems apps, Secure SDLC, REST APIs, auth &amp; vulnerability remediation.
-- **Software Engineer Intern** · *Adrosonic, Pune* (`Dec 2025 – Jun 2026`)
-  Responsive enterprise apps, workflows, API integrations &amp; security log root-cause analysis.
-- **Cyber Security Intern** · *NullClass, Remote* (`Jun – Aug 2025`)
-  CIS-CAT assessments, pentesting (`Nmap`, `Burp Suite`, `Wireshark`, `Scapy`) &amp; malware triage.
-
-</td>
-<td width="48%" valign="top">
-
-#### 🎓 Education &amp; Credentials
-- **MCA** · *BIT Mesra, Ranchi* (`2024 – 2026` · `CGPA 7.495`)
-- **BCA** · *BIT Mesra, Ranchi* (`2021 – 2024` · `CGPA 8.63`)
-- **CAP** — Certified AppSec Practitioner
-- **CNSP** — Certified Network Security Practitioner
-- **TryHackMe** — Top 1% Global (`464-Day Streak`)
-
-</td>
-</tr>
-</table>
-
----
-
-<!-- ==================== CHAPTER III · TECHNICAL ARSENAL ==================== -->
+<!-- ==================== TECHNICAL ARSENAL ==================== -->
 <div align="center">
   <img src="./assets/skills-dials.svg" alt="Technical Arsenal" width="100%" />
 </div>
@@ -75,22 +41,17 @@ My work spans **OutSystems** enterprise applications, **REST APIs**, and **Secur
 
 ---
 
-### `CHAPTER IV` · SELECTED PROJECTS
-
-| Project | Domain | Summary | Tech |
-| :--- | :--- | :--- | :--- |
-| **[NEXUS Remote](https://github.com/Anuragtiwari-agt/Nexus)** | Desktop &amp; Mobile | Zero-trust Windows host agent &amp; Android companion over LAN with TLS 1.3 cert pinning &amp; DPAPI | `Kotlin` · `Python` · `TLS 1.3` |
-| **[CueDesk](https://github.com/Anuragtiwari-agt/CueDesk)** | Windows Desktop | Local-first .NET 10 WPF teleprompter with `WDA_EXCLUDEFROMCAPTURE` Private Screen Mode | `C#` · `.NET 10` · `WPF` |
-| **[SnapMagic](https://github.com/Anuragtiwari-agt/SnapMagic)** | Chrome Extension | One-click camera freeze / Stepped Away screen for Meet &amp; Teams via local `canvas.captureStream` | `JS` · `MV3` · `WebRTC` |
-| **[Hand Gesture Control](https://github.com/Anuragtiwari-agt/Hand-Gesture-Control-Based-System)** | Computer Vision | Real-time 21-landmark hand tracking translating 0–5 finger gestures to OS automation | `Python` · `OpenCV` · `MediaPipe` |
-| **[Crime Pattern DBSCAN](https://github.com/Anuragtiwari-agt/Crime-Pattern-Analysis-DBSCAN)** | Data Mining | Unsupervised geospatial hotspot &amp; outlier clustering on London Police crime records | `Python` · `scikit-learn` |
-| **[Eco-Hiding Watermarker](https://github.com/Anuragtiwari-agt/eco_hiding_web)** | Steganography | Flask LSB image/text watermarking app computing real-time MSE, PSNR &amp; SSIM metrics | `Python` · `Flask` · `OpenCV` |
-
----
-
-### `CHAPTER V` · TRYHACKME &amp; EARNED BADGES
+### `TRYHACKME` · 464-DAY STREAK &amp; 3D BUILDING VIEW
 
 <div align="center">
+  <a href="https://tryhackme.com/p/Anuragtiwari" target="_blank">
+    <img src="./assets/crimson-skyline-2yr.svg" alt="TryHackMe 2025-2026 3D Isometric Building View" width="100%" />
+  </a>
+
+  <sub>Interactive 3D hover explorer available in <a href="./interactive-skyline-3d.html"><code>interactive-skyline-3d.html</code></a></sub>
+
+  <br/><br/>
+
   <a href="https://tryhackme.com/p/Anuragtiwari" target="_blank">
     <img src="./assets/crimson-tryhackme.svg" alt="TryHackMe 464-Day Streak & 2026 Activity" width="100%" />
   </a>
@@ -143,7 +104,7 @@ My work spans **OutSystems** enterprise applications, **REST APIs**, and **Secur
 
 <br/>
 
-<!-- ==================== CHAPTER VIII · CONTACT FOOTER ==================== -->
+<!-- ==================== CONTACT FOOTER ==================== -->
 <div align="center">
   <img src="./assets/crimson-footer.svg" alt="Let's Work Together Footer" width="100%" />
 </div>
